@@ -71,8 +71,8 @@ class NamespaceRepository extends ServiceEntityRepository
         $conn = $this->getEntityManager()
             ->getConnection();
 
-        $sql = 'SELECT pk_namespace AS id, 
-                       standard_label AS "standardLabel" 
+        $sql = 'SELECT pk_namespace AS id,
+                       standard_label AS "standardLabel"
                 FROM che.namespace
                 WHERE pk_namespace NOT IN (
                     SELECT fk_top_level_namespace
@@ -99,8 +99,8 @@ class NamespaceRepository extends ServiceEntityRepository
         $conn = $this->getEntityManager()
             ->getConnection();
 
-        $sql = 'SELECT pk_namespace AS id, 
-                       standard_label AS "standardLabel" 
+        $sql = 'SELECT pk_namespace AS id,
+                       standard_label AS "standardLabel"
                 FROM che.namespace
                 WHERE pk_namespace NOT IN (
                     SELECT nsp.fk_top_level_namespace FROM che.asso_referenced_namespace ansp
@@ -205,20 +205,20 @@ class NamespaceRepository extends ServiceEntityRepository
         $rsm->addRootEntityFromClassMetadata(OntoNamespace::class, 'ns');
 
         $sql = '  SELECT ns.* FROM che.namespace ns
-                      LEFT JOIN che.asso_entity_to_user_project aseup ON aseup.fk_namespace = ns.pk_namespace 
+                      LEFT JOIN che.asso_entity_to_user_project aseup ON aseup.fk_namespace = ns.pk_namespace
                       WHERE aseup.fk_system_type = 25
-                      AND aseup.fk_associate_user_to_project = (SELECT pk_associate_user_to_project 
-                                                                FROM che.associate_user_to_project 
+                      AND aseup.fk_associate_user_to_project = (SELECT pk_associate_user_to_project
+                                                                FROM che.associate_user_to_project
                                                                 WHERE fk_user = :id_user AND fk_project = :id_project)
                         --+ All references namespaces from active namespaces
                       UNION
                       SELECT ns2.* FROM che.namespace ns2
                       WHERE ns2.pk_namespace IN (SELECT fk_referenced_namespace FROM che.asso_referenced_namespace WHERE fk_namespace IN(
                         SELECT ns3.pk_namespace FROM che.namespace ns3
-                        LEFT JOIN che.asso_entity_to_user_project aseup2 ON aseup2.fk_namespace = ns3.pk_namespace 
+                        LEFT JOIN che.asso_entity_to_user_project aseup2 ON aseup2.fk_namespace = ns3.pk_namespace
                         WHERE aseup2.fk_system_type = 25
-                        AND aseup2.fk_associate_user_to_project = (SELECT pk_associate_user_to_project 
-                                                                  FROM che.associate_user_to_project 
+                        AND aseup2.fk_associate_user_to_project = (SELECT pk_associate_user_to_project
+                                                                  FROM che.associate_user_to_project
                                                                   WHERE fk_user = :id_user AND fk_project = :id_project)
                       ))
                       ';
@@ -259,10 +259,10 @@ class NamespaceRepository extends ServiceEntityRepository
         $rsm->addRootEntityFromClassMetadata(OntoNamespace::class, 'ns');
 
         $sql = '  SELECT ns.* FROM che.namespace ns
-                      LEFT JOIN che.asso_entity_to_user_project aseup ON aseup.fk_namespace = ns.pk_namespace 
+                      LEFT JOIN che.asso_entity_to_user_project aseup ON aseup.fk_namespace = ns.pk_namespace
                       WHERE aseup.fk_system_type = 25
-                      AND aseup.fk_associate_user_to_project = (SELECT pk_associate_user_to_project 
-                                                                FROM che.associate_user_to_project 
+                      AND aseup.fk_associate_user_to_project = (SELECT pk_associate_user_to_project
+                                                                FROM che.associate_user_to_project
                                                                 WHERE fk_user = :id_user AND fk_project = :id_project)
                       ';
 
@@ -319,7 +319,7 @@ class NamespaceRepository extends ServiceEntityRepository
         $conn = $this->getEntityManager()
             ->getConnection();
 
-        $sql = "SELECT 
+        $sql = "SELECT
                     nsp.pk_namespace AS id,
                     nsp.standard_label AS \"standardLabel\",
                     aspro.pk_associates_project AS \"associationId\",
@@ -330,8 +330,8 @@ class NamespaceRepository extends ServiceEntityRepository
                 FROM che.namespace nsp
                 JOIN che.associates_project aspro ON nsp.pk_namespace = aspro.fk_namespace
                 JOIN che.namespace nsp_ref ON nsp_ref.pk_namespace IN (
-                    SELECT pk_namespace 
-                    FROM che.get_all_references_namespaces_for_namespace(nsp.pk_namespace) 
+                    SELECT pk_namespace
+                    FROM che.get_all_references_namespaces_for_namespace(nsp.pk_namespace)
                     WHERE pk_namespace <> nsp.pk_namespace
                 )
                 WHERE aspro.fk_project = :id_project
@@ -468,8 +468,8 @@ class NamespaceRepository extends ServiceEntityRepository
         $conn = $this->getEntityManager()->getConnection();
 
         $sql = 'WITH publicNamespacesId AS(
-	                SELECT fk_namespace 
-                    FROM che.associates_project 
+	                SELECT fk_namespace
+                    FROM che.associates_project
                     WHERE fk_system_type = 17
                     UNION
                     SELECT pk_namespace AS fk_namespace
@@ -481,7 +481,7 @@ class NamespaceRepository extends ServiceEntityRepository
                 UNION
                 SELECT fk_referenced_namespace AS fk_namespace
                 FROM che.asso_referenced_namespace
-                WHERE fk_namespace IN(  SELECT fk_namespace 
+                WHERE fk_namespace IN(  SELECT fk_namespace
                                         FROM publicNamespacesId);';
 
         $stmt = $conn->prepare($sql);
@@ -515,12 +515,12 @@ class NamespaceRepository extends ServiceEntityRepository
                 SELECT fk_namespace
                 FROM selectionNamespacesId
                 UNION
-                SELECT fk_referenced_namespace AS fk_namespace 
-                FROM che.asso_referenced_namespace 
+                SELECT fk_referenced_namespace AS fk_namespace
+                FROM che.asso_referenced_namespace
                 WHERE fk_namespace IN (SELECT fk_namespace FROM selectionNamespacesId)
                 UNION
                 SELECT DISTINCT pk_namespace AS fk_namespace
-                FROM che.namespace, 
+                FROM che.namespace,
                 selectionNamespacesId s
                 WHERE pk_namespace IN (SELECT pk_namespace FROM che.get_all_references_namespaces_for_namespace(s.fk_namespace));';
 
@@ -584,7 +584,7 @@ class NamespaceRepository extends ServiceEntityRepository
         $change = false;
         $criteria = new Criteria(
             null,
-            ['id' => Order::Descending],
+            ['id' => \SortDirection::Descending],
             accessRawFieldValues: true
         );
         if (count($namespace->getTopLevelNamespace()->getChildVersions()) <= 1) {
@@ -595,8 +595,8 @@ class NamespaceRepository extends ServiceEntityRepository
             $conn = $this->getEntityManager()->getConnection();
             $sqlOngoing = "SELECT encode(
                                 digest(
-                                       (SELECT array_agg(nsa)::text[] 
-                                        FROM (SELECT row(R.*)::text AS nsa 
+                                       (SELECT array_agg(nsa)::text[]
+                                        FROM (SELECT row(R.*)::text AS nsa
                                               FROM (
                                                     SELECT cls.fk_class, standard_label, clslb.label, clslb.language_iso_code, clstp.text_property, clstp.language_iso_code, subcl.is_parent_class, ea.fk_target_class
                                                     FROM che.class_version cls
@@ -626,8 +626,8 @@ class NamespaceRepository extends ServiceEntityRepository
 
             $sqlLatest = "SELECT encode(
                                 digest(
-                                       (SELECT array_agg(nsa)::text[] 
-                                        FROM (SELECT row(R.*)::text AS nsa 
+                                       (SELECT array_agg(nsa)::text[]
+                                        FROM (SELECT row(R.*)::text AS nsa
                                               FROM (
                                                     SELECT cls.fk_class, standard_label, clslb.label, clslb.language_iso_code, clstp.text_property, clstp.language_iso_code, subcl.is_parent_class, ea.fk_target_class
                                                     FROM che.class_version cls
@@ -672,7 +672,7 @@ class NamespaceRepository extends ServiceEntityRepository
     {
         $conn = $this->getEntityManager()->getConnection();
 
-        $sql = "SELECT entity.entity_id, entity.entity_type 
+        $sql = "SELECT entity.entity_id, entity.entity_type
                 FROM (
                     SELECT pk_class AS entity_id, clsv.fk_namespace_for_version AS namespace_id, 'class' AS entity_type
                     FROM che.class cls

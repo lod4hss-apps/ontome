@@ -183,8 +183,8 @@ class CommentController extends AbstractController
 
         $comment->setCreator($this->getUser());
         $comment->setModifier($this->getUser());
-        $comment->setCreationTime(new \DateTime('now'));
-        $comment->setModificationTime(new \DateTime('now'));
+        $comment->setCreationTime(new \DateTimeImmutable('now'));
+        $comment->setModificationTime(new \DateTimeImmutable('now'));
         $comment->setNamespaceForVersion($namespaceForVersion);
 
         $form = $this->createForm(CommentForm::class, $comment);
@@ -199,8 +199,8 @@ class CommentController extends AbstractController
             $comment = $form->getData();
             $comment->setCreator($this->getUser());
             $comment->setModifier($this->getUser());
-            $comment->setCreationTime(new \DateTime('now'));
-            $comment->setModificationTime(new \DateTime('now'));
+            $comment->setCreationTime(new \DateTimeImmutable('now'));
+            $comment->setModificationTime(new \DateTimeImmutable('now'));
             $comment->setNamespaceForVersion($namespaceForVersion);
 
             $em->persist($comment);

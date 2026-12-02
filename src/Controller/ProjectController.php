@@ -85,14 +85,14 @@ class ProjectController extends AbstractController
         $description->setSystemType($systemTypeDescription);
         $description->setCreator($this->getUser());
         $description->setModifier($this->getUser());
-        $description->setCreationTime(new \DateTime('now'));
-        $description->setModificationTime(new \DateTime('now'));
+        $description->setCreationTime(new \DateTimeImmutable('now'));
+        $description->setModificationTime(new \DateTimeImmutable('now'));
 
         $project->addTextProperty($description);
 
         $userProjectAssociation = new UserProjectAssociation();
 
-        $now = new \DateTime();
+        $now = new \DateTimeImmutable();
 
         $project->setCreator($this->getUser());
         $project->setModifier($this->getUser());
@@ -102,8 +102,8 @@ class ProjectController extends AbstractController
         $projectLabel->setIsStandardLabelForLanguage(true);
         $projectLabel->setCreator($this->getUser());
         $projectLabel->setModifier($this->getUser());
-        $projectLabel->setCreationTime(new \DateTime('now'));
-        $projectLabel->setModificationTime(new \DateTime('now'));
+        $projectLabel->setCreationTime(new \DateTimeImmutable('now'));
+        $projectLabel->setModificationTime(new \DateTimeImmutable('now'));
 
         $project->addLabel($projectLabel);
 
@@ -137,8 +137,8 @@ class ProjectController extends AbstractController
             $project->setStartDate($now);
             $project->setCreator($this->getUser());
             $project->setModifier($this->getUser());
-            $project->setCreationTime(new \DateTime('now'));
-            $project->setModificationTime(new \DateTime('now'));
+            $project->setCreationTime(new \DateTimeImmutable('now'));
+            $project->setModificationTime(new \DateTimeImmutable('now'));
 
             $userProjectAssociation->setUser($this->getUser());
             $userProjectAssociation->setProject($project);
@@ -147,8 +147,8 @@ class ProjectController extends AbstractController
             $userProjectAssociation->setStartDate($now);
             $userProjectAssociation->setCreator($this->getUser());
             $userProjectAssociation->setModifier($this->getUser());
-            $userProjectAssociation->setCreationTime(new \DateTime('now'));
-            $userProjectAssociation->setModificationTime(new \DateTime('now'));
+            $userProjectAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $userProjectAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             $this->getUser()->setCurrentActiveProject($project);
 
@@ -335,8 +335,8 @@ class ProjectController extends AbstractController
                     $namespaceLabel->setLanguageIsoCode((string) $nodeXmlStandardLabel->attributes()->lang);
                     $namespaceLabel->setCreator($this->getUser());
                     $namespaceLabel->setModifier($this->getUser());
-                    $namespaceLabel->setCreationTime(new \DateTime('now'));
-                    $namespaceLabel->setModificationTime(new \DateTime('now'));
+                    $namespaceLabel->setCreationTime(new \DateTimeImmutable('now'));
+                    $namespaceLabel->setModificationTime(new \DateTimeImmutable('now'));
                     $newNamespaceVersion->addLabel($namespaceLabel);
 
                     if (!$previewMode) {
@@ -371,8 +371,8 @@ class ProjectController extends AbstractController
                     $namespaceDescription->setLanguageIsoCode((string) $nodeXmlDescription->attributes()->lang);
                     $namespaceDescription->setCreator($this->getUser());
                     $namespaceDescription->setModifier($this->getUser());
-                    $namespaceDescription->setCreationTime(new \DateTime('now'));
-                    $namespaceDescription->setModificationTime(new \DateTime('now'));
+                    $namespaceDescription->setCreationTime(new \DateTimeImmutable('now'));
+                    $namespaceDescription->setModificationTime(new \DateTimeImmutable('now'));
                     $newNamespaceVersion->addTextProperty($namespaceDescription);
 
                     if (!$previewMode) {
@@ -386,8 +386,8 @@ class ProjectController extends AbstractController
                 $txtpVersion->setSystemType($systemTypeVersion);
                 $txtpVersion->setCreator($this->getUser());
                 $txtpVersion->setModifier($this->getUser());
-                $txtpVersion->setCreationTime(new \DateTime('now'));
-                $txtpVersion->setModificationTime(new \DateTime('now'));
+                $txtpVersion->setCreationTime(new \DateTimeImmutable('now'));
+                $txtpVersion->setModificationTime(new \DateTimeImmutable('now'));
                 $newNamespaceVersion->addTextProperty($txtpVersion);
 
                 if (!$previewMode) {
@@ -396,9 +396,9 @@ class ProjectController extends AbstractController
 
                 // published_at
                 if (!empty((string) $nodeXmlNamespace->publishedAt)) {
-                    $newNamespaceVersion->setPublishedAt(new \DateTime((string) $nodeXmlNamespace->publishedAt));
+                    $newNamespaceVersion->setPublishedAt(new \DateTimeImmutable((string) $nodeXmlNamespace->publishedAt));
                 } else {
-                    $now = new \DateTime('now');
+                    $now = new \DateTimeImmutable('now');
                     $newNamespaceVersion->setPublishedAt($now);
                 }
 
@@ -409,8 +409,8 @@ class ProjectController extends AbstractController
                     $txtpContributors->setSystemType($systemTypeContributors);
                     $txtpContributors->setCreator($this->getUser());
                     $txtpContributors->setModifier($this->getUser());
-                    $txtpContributors->setCreationTime(new \DateTime('now'));
-                    $txtpContributors->setModificationTime(new \DateTime('now'));
+                    $txtpContributors->setCreationTime(new \DateTimeImmutable('now'));
+                    $txtpContributors->setModificationTime(new \DateTimeImmutable('now'));
                     $newNamespaceVersion->addTextProperty($txtpContributors);
 
                     if (!$previewMode) {
@@ -446,8 +446,8 @@ class ProjectController extends AbstractController
                     $newNamespaceVersion->addReferencedNamespaceAssociation($referencedNamespaceAssociation);
                     $referencedNamespaceAssociation->setCreator($this->getUser());
                     $referencedNamespaceAssociation->setModifier($this->getUser());
-                    $referencedNamespaceAssociation->setCreationTime(new \DateTime('now'));
-                    $referencedNamespaceAssociation->setModificationTime(new \DateTime('now'));
+                    $referencedNamespaceAssociation->setCreationTime(new \DateTimeImmutable('now'));
+                    $referencedNamespaceAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                     if (!$previewMode) {
                         $em->persist($referencedNamespaceAssociation);
@@ -503,8 +503,8 @@ class ProjectController extends AbstractController
                         $class->setIsManualIdentifier(is_null($newNamespaceVersion->getTopLevelNamespace()->getClassPrefix()));
                         $class->setCreator($this->getUser());
                         $class->setModifier($this->getUser());
-                        $class->setCreationTime(new \DateTime('now'));
-                        $class->setModificationTime(new \DateTime('now'));
+                        $class->setCreationTime(new \DateTimeImmutable('now'));
+                        $class->setModificationTime(new \DateTimeImmutable('now'));
 
                         if (!$previewMode) {
                             $em->persist($class);
@@ -517,8 +517,8 @@ class ProjectController extends AbstractController
                     $newClassVersion->setNamespaceForVersion($newNamespaceVersion);
                     $newClassVersion->setCreator($this->getUser());
                     $newClassVersion->setModifier($this->getUser());
-                    $newClassVersion->setCreationTime(new \DateTime('now'));
-                    $newClassVersion->setModificationTime(new \DateTime('now'));
+                    $newClassVersion->setCreationTime(new \DateTimeImmutable('now'));
+                    $newClassVersion->setModificationTime(new \DateTimeImmutable('now'));
 
                     $class->addClassVersion($newClassVersion);
 
@@ -545,8 +545,8 @@ class ProjectController extends AbstractController
                             $scopeNote->setSystemType($systemTypeScopeNote);
                             $scopeNote->setCreator($this->getUser());
                             $scopeNote->setModifier($this->getUser());
-                            $scopeNote->setCreationTime(new \DateTime('now'));
-                            $scopeNote->setModificationTime(new \DateTime('now'));
+                            $scopeNote->setCreationTime(new \DateTimeImmutable('now'));
+                            $scopeNote->setModificationTime(new \DateTimeImmutable('now'));
 
                             $class->addTextProperty($scopeNote);
                             if (!$previewMode) {
@@ -566,8 +566,8 @@ class ProjectController extends AbstractController
                             $example->setSystemType($systemTypeExample);
                             $example->setCreator($this->getUser());
                             $example->setModifier($this->getUser());
-                            $example->setCreationTime(new \DateTime('now'));
-                            $example->setModificationTime(new \DateTime('now'));
+                            $example->setCreationTime(new \DateTimeImmutable('now'));
+                            $example->setModificationTime(new \DateTimeImmutable('now'));
 
                             $class->addTextProperty($example);
 
@@ -589,8 +589,8 @@ class ProjectController extends AbstractController
                             $contextNote->setSystemType($systemTypeContextNote);
                             $contextNote->setCreator($this->getUser());
                             $contextNote->setModifier($this->getUser());
-                            $contextNote->setCreationTime(new \DateTime('now'));
-                            $contextNote->setModificationTime(new \DateTime('now'));
+                            $contextNote->setCreationTime(new \DateTimeImmutable('now'));
+                            $contextNote->setModificationTime(new \DateTimeImmutable('now'));
 
                             $class->addTextProperty($contextNote);
 
@@ -612,8 +612,8 @@ class ProjectController extends AbstractController
                             $bibliographicalNote->setSystemType($systemTypeBibliographicalNote);
                             $bibliographicalNote->setCreator($this->getUser());
                             $bibliographicalNote->setModifier($this->getUser());
-                            $bibliographicalNote->setCreationTime(new \DateTime('now'));
-                            $bibliographicalNote->setModificationTime(new \DateTime('now'));
+                            $bibliographicalNote->setCreationTime(new \DateTimeImmutable('now'));
+                            $bibliographicalNote->setModificationTime(new \DateTimeImmutable('now'));
 
                             $class->addTextProperty($bibliographicalNote);
 
@@ -642,8 +642,8 @@ class ProjectController extends AbstractController
                         }
                         $classLabel->setCreator($this->getUser());
                         $classLabel->setModifier($this->getUser());
-                        $classLabel->setCreationTime(new \DateTime('now'));
-                        $classLabel->setModificationTime(new \DateTime('now'));
+                        $classLabel->setCreationTime(new \DateTimeImmutable('now'));
+                        $classLabel->setModificationTime(new \DateTimeImmutable('now'));
 
                         $class->addLabel($classLabel);
 
@@ -697,8 +697,8 @@ class ProjectController extends AbstractController
                         $property->setIsManualIdentifier(is_null($newNamespaceVersion->getTopLevelNamespace()->getPropertyPrefix()));
                         $property->setCreator($this->getUser());
                         $property->setModifier($this->getUser());
-                        $property->setCreationTime(new \DateTime('now'));
-                        $property->setModificationTime(new \DateTime('now'));
+                        $property->setCreationTime(new \DateTimeImmutable('now'));
+                        $property->setModificationTime(new \DateTimeImmutable('now'));
 
                         if (!$previewMode) {
                             $em->persist($property);
@@ -826,8 +826,8 @@ class ProjectController extends AbstractController
 
                     $newPropertyVersion->setCreator($this->getUser());
                     $newPropertyVersion->setModifier($this->getUser());
-                    $newPropertyVersion->setCreationTime(new \DateTime('now'));
-                    $newPropertyVersion->setModificationTime(new \DateTime('now'));
+                    $newPropertyVersion->setCreationTime(new \DateTimeImmutable('now'));
+                    $newPropertyVersion->setModificationTime(new \DateTimeImmutable('now'));
 
                     // Label
                     $langs = new ArrayCollection();
@@ -851,8 +851,8 @@ class ProjectController extends AbstractController
                         }
                         $propertyLabel->setCreator($this->getUser());
                         $propertyLabel->setModifier($this->getUser());
-                        $propertyLabel->setCreationTime(new \DateTime('now'));
-                        $propertyLabel->setModificationTime(new \DateTime('now'));
+                        $propertyLabel->setCreationTime(new \DateTimeImmutable('now'));
+                        $propertyLabel->setModificationTime(new \DateTimeImmutable('now'));
 
                         $property->addLabel($propertyLabel);
 
@@ -912,8 +912,8 @@ class ProjectController extends AbstractController
                             $scopeNote->setSystemType($systemTypeScopeNote);
                             $scopeNote->setCreator($this->getUser());
                             $scopeNote->setModifier($this->getUser());
-                            $scopeNote->setCreationTime(new \DateTime('now'));
-                            $scopeNote->setModificationTime(new \DateTime('now'));
+                            $scopeNote->setCreationTime(new \DateTimeImmutable('now'));
+                            $scopeNote->setModificationTime(new \DateTimeImmutable('now'));
 
                             $property->addTextProperty($scopeNote);
 
@@ -933,8 +933,8 @@ class ProjectController extends AbstractController
                             $example->setSystemType($systemTypeExample);
                             $example->setCreator($this->getUser());
                             $example->setModifier($this->getUser());
-                            $example->setCreationTime(new \DateTime('now'));
-                            $example->setModificationTime(new \DateTime('now'));
+                            $example->setCreationTime(new \DateTimeImmutable('now'));
+                            $example->setModificationTime(new \DateTimeImmutable('now'));
                             $property->addTextProperty($example);
 
                             if (!$previewMode) {
@@ -955,8 +955,8 @@ class ProjectController extends AbstractController
                             $contextNote->setSystemType($systemTypeContextNote);
                             $contextNote->setCreator($this->getUser());
                             $contextNote->setModifier($this->getUser());
-                            $contextNote->setCreationTime(new \DateTime('now'));
-                            $contextNote->setModificationTime(new \DateTime('now'));
+                            $contextNote->setCreationTime(new \DateTimeImmutable('now'));
+                            $contextNote->setModificationTime(new \DateTimeImmutable('now'));
 
                             $property->addTextProperty($contextNote);
 
@@ -978,8 +978,8 @@ class ProjectController extends AbstractController
                             $bibliographicalNote->setSystemType($systemTypeBibliographicalNote);
                             $bibliographicalNote->setCreator($this->getUser());
                             $bibliographicalNote->setModifier($this->getUser());
-                            $bibliographicalNote->setCreationTime(new \DateTime('now'));
-                            $bibliographicalNote->setModificationTime(new \DateTime('now'));
+                            $bibliographicalNote->setCreationTime(new \DateTimeImmutable('now'));
+                            $bibliographicalNote->setModificationTime(new \DateTimeImmutable('now'));
 
                             $property->addTextProperty($bibliographicalNote);
 
@@ -1047,8 +1047,8 @@ class ProjectController extends AbstractController
 
                             $classAssociation->setCreator($this->getUser());
                             $classAssociation->setModifier($this->getUser());
-                            $classAssociation->setCreationTime(new \DateTime('now'));
-                            $classAssociation->setModificationTime(new \DateTime('now'));
+                            $classAssociation->setCreationTime(new \DateTimeImmutable('now'));
+                            $classAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                             $newNamespaceVersion->addClassAssociation($classAssociation);
 
@@ -1113,8 +1113,8 @@ class ProjectController extends AbstractController
 
                             $classAssociation->setCreator($this->getUser());
                             $classAssociation->setModifier($this->getUser());
-                            $classAssociation->setCreationTime(new \DateTime('now'));
-                            $classAssociation->setModificationTime(new \DateTime('now'));
+                            $classAssociation->setCreationTime(new \DateTimeImmutable('now'));
+                            $classAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                             $newNamespaceVersion->addClassAssociation($classAssociation);
 
@@ -1183,8 +1183,8 @@ class ProjectController extends AbstractController
 
                             $entityAssociation->setCreator($this->getUser());
                             $entityAssociation->setModifier($this->getUser());
-                            $entityAssociation->setCreationTime(new \DateTime('now'));
-                            $entityAssociation->setModificationTime(new \DateTime('now'));
+                            $entityAssociation->setCreationTime(new \DateTimeImmutable('now'));
+                            $entityAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                             $entityAssociation->setDirected(false);
 
@@ -1260,8 +1260,8 @@ class ProjectController extends AbstractController
 
                             $propertyAssociation->setCreator($this->getUser());
                             $propertyAssociation->setModifier($this->getUser());
-                            $propertyAssociation->setCreationTime(new \DateTime('now'));
-                            $propertyAssociation->setModificationTime(new \DateTime('now'));
+                            $propertyAssociation->setCreationTime(new \DateTimeImmutable('now'));
+                            $propertyAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                             $newNamespaceVersion->addPropertyAssociation($propertyAssociation);
 
@@ -1325,8 +1325,8 @@ class ProjectController extends AbstractController
 
                             $propertyAssociation->setCreator($this->getUser());
                             $propertyAssociation->setModifier($this->getUser());
-                            $propertyAssociation->setCreationTime(new \DateTime('now'));
-                            $propertyAssociation->setModificationTime(new \DateTime('now'));
+                            $propertyAssociation->setCreationTime(new \DateTimeImmutable('now'));
+                            $propertyAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                             $newNamespaceVersion->addPropertyAssociation($propertyAssociation);
 
@@ -1395,8 +1395,8 @@ class ProjectController extends AbstractController
 
                             $entityAssociation->setCreator($this->getUser());
                             $entityAssociation->setModifier($this->getUser());
-                            $entityAssociation->setCreationTime(new \DateTime('now'));
-                            $entityAssociation->setModificationTime(new \DateTime('now'));
+                            $entityAssociation->setCreationTime(new \DateTimeImmutable('now'));
+                            $entityAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                             $entityAssociation->setDirected(false);
 
@@ -1420,8 +1420,8 @@ class ProjectController extends AbstractController
 
                 $newNamespaceVersion->setCreator($this->getUser());
                 $newNamespaceVersion->setModifier($this->getUser());
-                $newNamespaceVersion->setCreationTime(new \DateTime('now'));
-                $newNamespaceVersion->setModificationTime(new \DateTime('now'));
+                $newNamespaceVersion->setCreationTime(new \DateTimeImmutable('now'));
+                $newNamespaceVersion->setModificationTime(new \DateTimeImmutable('now'));
                 $newNamespaceVersion->setIsTopLevelNamespace(false);
                 $newNamespaceVersion->setProjectForTopLevelNamespace($project);
                 $newNamespaceVersion->setIsOngoing(false);
@@ -1541,8 +1541,8 @@ class ProjectController extends AbstractController
             $userProjectAssociation->setPermission(3); // status 3 = member
             $userProjectAssociation->setCreator($this->getUser());
             $userProjectAssociation->setModifier($this->getUser());
-            $userProjectAssociation->setCreationTime(new \DateTime('now'));
-            $userProjectAssociation->setModificationTime(new \DateTime('now'));
+            $userProjectAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $userProjectAssociation->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($userProjectAssociation);
 
             $em->flush();
@@ -1586,8 +1586,8 @@ class ProjectController extends AbstractController
             $projectAssociation->setSystemType($systemTypeAPISelected);
             $projectAssociation->setCreator($this->getUser());
             $projectAssociation->setModifier($this->getUser());
-            $projectAssociation->setCreationTime(new \DateTime('now'));
-            $projectAssociation->setModificationTime(new \DateTime('now'));
+            $projectAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $projectAssociation->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($projectAssociation);
 
             $em->flush();
@@ -1756,8 +1756,8 @@ class ProjectController extends AbstractController
             $projectAssociation->setSystemType($systemType);
             $projectAssociation->setCreator($this->getUser());
             $projectAssociation->setModifier($this->getUser());
-            $projectAssociation->setCreationTime(new \DateTime('now'));
-            $projectAssociation->setModificationTime(new \DateTime('now'));
+            $projectAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $projectAssociation->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($projectAssociation);
 
             $em->flush();
@@ -1973,8 +1973,8 @@ class ProjectController extends AbstractController
         $newPathbuilderLabel->setIsStandardLabelForLanguage(true);
         $newPathbuilderLabel->setCreator($this->getUser());
         $newPathbuilderLabel->setModifier($this->getUser());
-        $newPathbuilderLabel->setCreationTime(new \DateTime('now'));
-        $newPathbuilderLabel->setModificationTime(new \DateTime('now'));
+        $newPathbuilderLabel->setCreationTime(new \DateTimeImmutable('now'));
+        $newPathbuilderLabel->setModificationTime(new \DateTimeImmutable('now'));
         $em->persist($newPathbuilderLabel);
 
         $pathbuilder = new Pathbuilder();
@@ -1983,8 +1983,8 @@ class ProjectController extends AbstractController
         $pathbuilder->setXmlContent($xmlContent);
         $pathbuilder->setCreator($this->getUser());
         $pathbuilder->setModifier($this->getUser());
-        $pathbuilder->setCreationTime(new \DateTime('now'));
-        $pathbuilder->setModificationTime(new \DateTime('now'));
+        $pathbuilder->setCreationTime(new \DateTimeImmutable('now'));
+        $pathbuilder->setModificationTime(new \DateTimeImmutable('now'));
         $em->persist($pathbuilder);
 
         $container->addPathbuilder($pathbuilder);

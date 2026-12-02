@@ -9,7 +9,7 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use App\Entity\Project;
 use App\Entity\OntoNamespace;
@@ -59,11 +59,11 @@ class ProjectAssociation
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     public function getId()
     {
@@ -160,7 +160,7 @@ class ProjectAssociation
     }
 
     /**
-     * @param DateTime $creationTime
+     * @param DateTimeImmutable $creationTime
      */
     public function setCreationTime($creationTime)
     {
@@ -168,7 +168,7 @@ class ProjectAssociation
     }
 
     /**
-     * @param DateTime $modificationTime
+     * @param DateTimeImmutable $modificationTime
      */
     public function setModificationTime($modificationTime)
     {

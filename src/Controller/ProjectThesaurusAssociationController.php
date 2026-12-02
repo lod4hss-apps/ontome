@@ -73,8 +73,8 @@ class ProjectThesaurusAssociationController extends AbstractController
 
         $projectThesaurusAssociation->setCreator($this->getUser());
         $projectThesaurusAssociation->setModifier($this->getUser());
-        $projectThesaurusAssociation->setCreationTime(new \DateTime('now'));
-        $projectThesaurusAssociation->setModificationTime(new \DateTime('now'));
+        $projectThesaurusAssociation->setCreationTime(new \DateTimeImmutable('now'));
+        $projectThesaurusAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
         $form = $this->createForm(ProjectThesaurusAssociationForm::class, $projectThesaurusAssociation);
 
@@ -88,8 +88,8 @@ class ProjectThesaurusAssociationController extends AbstractController
             $projectThesaurusAssociation = $form->getData();
             $projectThesaurusAssociation->setCreator($this->getUser());
             $projectThesaurusAssociation->setModifier($this->getUser());
-            $projectThesaurusAssociation->setCreationTime(new \DateTime('now'));
-            $projectThesaurusAssociation->setModificationTime(new \DateTime('now'));
+            $projectThesaurusAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $projectThesaurusAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             $em->persist($projectThesaurusAssociation);
             $em->flush();

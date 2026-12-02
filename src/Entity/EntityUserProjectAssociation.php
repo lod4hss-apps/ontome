@@ -9,14 +9,14 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use App\Entity\UserProjectAssociation;
 use App\Entity\OntoNamespace;
 use App\Entity\Profile;
 use App\Entity\SystemType;
 use App\Entity\User;
-use Doctrine\ORM\Mapping\SequenceGenerator;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class EntityUserProjectAssociation.
@@ -56,11 +56,11 @@ class EntityUserProjectAssociation
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     public function getId()
     {

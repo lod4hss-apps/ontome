@@ -46,8 +46,8 @@ class PropertyAssociationController extends AbstractController
         $justification->setNamespaceForVersion($this->getUser()->getCurrentOngoingNamespace());
         $justification->setCreator($this->getUser());
         $justification->setModifier($this->getUser());
-        $justification->setCreationTime(new \DateTime('now'));
-        $justification->setModificationTime(new \DateTime('now'));
+        $justification->setCreationTime(new \DateTimeImmutable('now'));
+        $justification->setModificationTime(new \DateTimeImmutable('now'));
 
         $propertyAssociation->addTextProperty($justification);
         $propertyAssociation->setChildProperty($childProperty);
@@ -93,12 +93,12 @@ class PropertyAssociationController extends AbstractController
             );
             $propertyAssociation->setCreator($this->getUser());
             $propertyAssociation->setModifier($this->getUser());
-            $propertyAssociation->setCreationTime(new \DateTime('now'));
-            $propertyAssociation->setModificationTime(new \DateTime('now'));
+            $propertyAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $propertyAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             if ($propertyAssociation->getTextProperties()->containsKey(1)) {
-                $propertyAssociation->getTextProperties()[1]->setCreationTime(new \DateTime('now'));
-                $propertyAssociation->getTextProperties()[1]->setModificationTime(new \DateTime('now'));
+                $propertyAssociation->getTextProperties()[1]->setCreationTime(new \DateTimeImmutable('now'));
+                $propertyAssociation->getTextProperties()[1]->setModificationTime(new \DateTimeImmutable('now'));
                 $propertyAssociation->getTextProperties()[1]->setSystemType($systemTypeExample);
                 $propertyAssociation->getTextProperties()[1]->setNamespaceForVersion($this->getUser()->getCurrentOngoingNamespace());
                 $propertyAssociation->getTextProperties()[1]->setPropertyAssociation($propertyAssociation);
@@ -204,7 +204,7 @@ class PropertyAssociationController extends AbstractController
             $propertyAssociation->setParentPropertyNamespace($parentPropertyNamespace);
             $propertyAssociation = $form->getData();
             $propertyAssociation->setModifier($this->getUser());
-            $propertyAssociation->setModificationTime(new \DateTime('now'));
+            $propertyAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             $em->persist($propertyAssociation);
             $em->flush();
@@ -289,7 +289,7 @@ class PropertyAssociationController extends AbstractController
             if (in_array($statusId, [26, 27, 28], true)) {
                 $propertyAssociation->setValidationStatus($newValidationStatus);
                 $propertyAssociation->setModifier($this->getUser());
-                $propertyAssociation->setModificationTime(new \DateTime('now'));
+                $propertyAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                 $em->persist($propertyAssociation);
 

@@ -88,8 +88,8 @@ class ProfileController extends AbstractController
         $rootProfile->setIsForcedPublication(false);
         $rootProfile->setCreator($this->getUser());
         $rootProfile->setModifier($this->getUser());
-        $rootProfile->setCreationTime(new \DateTime('now'));
-        $rootProfile->setModificationTime(new \DateTime('now'));
+        $rootProfile->setCreationTime(new \DateTimeImmutable('now'));
+        $rootProfile->setModificationTime(new \DateTimeImmutable('now'));
 
         // Root description (TextProperty)
         $rootDescription = new TextProperty();
@@ -97,8 +97,8 @@ class ProfileController extends AbstractController
         $rootDescription->setSystemType($systemTypeDescription);
         $rootDescription->setCreator($this->getUser());
         $rootDescription->setModifier($this->getUser());
-        $rootDescription->setCreationTime(new \DateTime('now'));
-        $rootDescription->setModificationTime(new \DateTime('now'));
+        $rootDescription->setCreationTime(new \DateTimeImmutable('now'));
+        $rootDescription->setModificationTime(new \DateTimeImmutable('now'));
         $rootProfile->addTextProperty($rootDescription);
 
         // Root label (Label)
@@ -106,8 +106,8 @@ class ProfileController extends AbstractController
         $rootProfileLabel->setIsStandardLabelForLanguage(true);
         $rootProfileLabel->setCreator($this->getUser());
         $rootProfileLabel->setModifier($this->getUser());
-        $rootProfileLabel->setCreationTime(new \DateTime('now'));
-        $rootProfileLabel->setModificationTime(new \DateTime('now'));
+        $rootProfileLabel->setCreationTime(new \DateTimeImmutable('now'));
+        $rootProfileLabel->setModificationTime(new \DateTimeImmutable('now'));
         $rootProfile->addLabel($rootProfileLabel);
 
         $allProfiles = $profileRepository->findAll();
@@ -148,8 +148,8 @@ class ProfileController extends AbstractController
             $ongoingProfile->setRootProfile($rootProfile);
             $ongoingProfile->setCreator($this->getUser());
             $ongoingProfile->setModifier($this->getUser());
-            $ongoingProfile->setCreationTime(new \DateTime('now'));
-            $ongoingProfile->setModificationTime(new \DateTime('now'));
+            $ongoingProfile->setCreationTime(new \DateTimeImmutable('now'));
+            $ongoingProfile->setModificationTime(new \DateTimeImmutable('now'));
             $ongoingProfile->setIsForcedPublication(false);
 
             // Create a label for ongoing profile
@@ -165,8 +165,8 @@ class ProfileController extends AbstractController
                 $ongoingDescription->setSystemType($systemTypeDescription);
                 $ongoingDescription->setCreator($this->getUser());
                 $ongoingDescription->setModifier($this->getUser());
-                $ongoingDescription->setCreationTime(new \DateTime('now'));
-                $ongoingDescription->setModificationTime(new \DateTime('now'));
+                $ongoingDescription->setCreationTime(new \DateTimeImmutable('now'));
+                $ongoingDescription->setModificationTime(new \DateTimeImmutable('now'));
                 $ongoingDescription->setLanguageIsoCode($rootProfileLabel->getLanguageIsoCode());
             } else {
                 // Here we have a same ongoing and root description (form are not expanded). Clone the first TxtP for Ongoing.
@@ -214,14 +214,14 @@ class ProfileController extends AbstractController
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
             $profile->setModifier($this->getUser());
-            $profile->setModificationTime(new \DateTime('now'));
+            $profile->setModificationTime(new \DateTimeImmutable('now'));
             if (!$profile->getIsRootProfile()) {
                 $profile->setProjectOfBelonging($profile->getRootProfile()->getProjectOfBelonging());
             } else {
                 foreach ($profile->getChildProfiles() as $childProfile) {
                     $childProfile->setProjectOfBelonging($profile->getProjectOfBelonging());
                     $childProfile->setModifier($this->getUser());
-                    $childProfile->setModificationTime(new \DateTime('now'));
+                    $childProfile->setModificationTime(new \DateTimeImmutable('now'));
                     $em->persist($childProfile);
                 }
             }
@@ -283,8 +283,8 @@ class ProfileController extends AbstractController
 
         $profile->setIsOngoing(false);
         $profile->setIsForcedPublication(false);
-        $profile->setStartDate(new \DateTime('now'));
-        $profile->setWasClosedAt(new \DateTime('now'));
+        $profile->setStartDate(new \DateTimeImmutable('now'));
+        $profile->setWasClosedAt(new \DateTimeImmutable('now'));
         $stateOfVisibility = $profile->getIsVisible();
         $profile->setIsVisible(true);
 
@@ -311,8 +311,8 @@ class ProfileController extends AbstractController
 
         $newProfile->setCreator($this->getUser());
         $newProfile->setModifier($this->getUser());
-        $newProfile->setCreationTime(new \DateTime('now'));
-        $newProfile->setModificationTime(new \DateTime('now'));
+        $newProfile->setCreationTime(new \DateTimeImmutable('now'));
+        $newProfile->setModificationTime(new \DateTimeImmutable('now'));
         $newProfile->setIsVisible($stateOfVisibility);
 
         foreach ($profile->getTextProperties() as $textProperty) {
@@ -359,7 +359,7 @@ class ProfileController extends AbstractController
         // only the project of belonging administrator car deprecate a profile
         $this->denyAccessUnlessGranted('full_edit', $profile->getProjectOfBelonging());
 
-        $profile->setEndDate(new \DateTime('now'));
+        $profile->setEndDate(new \DateTimeImmutable('now'));
 
         $em->persist($profile);
         $em->flush();
@@ -406,8 +406,8 @@ class ProfileController extends AbstractController
             $referencedNamespaceAssociation->setReferencedNamespace($namespace);
             $referencedNamespaceAssociation->setCreator($this->getUser());
             $referencedNamespaceAssociation->setModifier($this->getUser());
-            $referencedNamespaceAssociation->setCreationTime(new \DateTime('now'));
-            $referencedNamespaceAssociation->setModificationTime(new \DateTime('now'));
+            $referencedNamespaceAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $referencedNamespaceAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             $em->persist($referencedNamespaceAssociation);
             $em->flush();
@@ -451,8 +451,8 @@ class ProfileController extends AbstractController
                     $eupa->setSystemType($systemTypeSelected);
                     $eupa->setCreator($this->getUser());
                     $eupa->setModifier($this->getUser());
-                    $eupa->setCreationTime(new \DateTime('now'));
-                    $eupa->setModificationTime(new \DateTime('now'));
+                    $eupa->setCreationTime(new \DateTimeImmutable('now'));
+                    $eupa->setModificationTime(new \DateTimeImmutable('now'));
                     $em->persist($eupa);
                 }
             }
@@ -490,7 +490,7 @@ class ProfileController extends AbstractController
         if ($referencedNamespaceAssociation) {
             $em->remove($referencedNamespaceAssociation);
         }
-        
+
         $em->flush();
 
         return new JsonResponse(null, Response::HTTP_NO_CONTENT);
@@ -531,8 +531,8 @@ class ProfileController extends AbstractController
                     $eupa->setSystemType($systemTypeSelected);
                     $eupa->setCreator($this->getUser());
                     $eupa->setModifier($this->getUser());
-                    $eupa->setCreationTime(new \DateTime('now'));
-                    $eupa->setModificationTime(new \DateTime('now'));
+                    $eupa->setCreationTime(new \DateTimeImmutable('now'));
+                    $eupa->setModificationTime(new \DateTimeImmutable('now'));
                     $em->persist($eupa);
                 }
             }
@@ -669,8 +669,8 @@ class ProfileController extends AbstractController
             $profileAssociation->setSystemType($systemType);
             $profileAssociation->setCreator($this->getUser());
             $profileAssociation->setModifier($this->getUser());
-            $profileAssociation->setCreationTime(new \DateTime('now'));
-            $profileAssociation->setModificationTime(new \DateTime('now'));
+            $profileAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $profileAssociation->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($profileAssociation);
 
             $em->flush();
@@ -736,8 +736,8 @@ class ProfileController extends AbstractController
             $profileAssociation->setSystemType($systemType);
             $profileAssociation->setCreator($this->getUser());
             $profileAssociation->setModifier($this->getUser());
-            $profileAssociation->setCreationTime(new \DateTime('now'));
-            $profileAssociation->setModificationTime(new \DateTime('now'));
+            $profileAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $profileAssociation->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($profileAssociation);
 
             $em->flush();
@@ -813,8 +813,8 @@ class ProfileController extends AbstractController
             $profileAssociation->setSystemType($systemType);
             $profileAssociation->setCreator($this->getUser());
             $profileAssociation->setModifier($this->getUser());
-            $profileAssociation->setCreationTime(new \DateTime('now'));
-            $profileAssociation->setModificationTime(new \DateTime('now'));
+            $profileAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $profileAssociation->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($profileAssociation);
 
             $em->flush();
@@ -840,7 +840,7 @@ class ProfileController extends AbstractController
     public function deleteProfileClassAssociationAction(EntityManagerInterface $em, OntoClass $class, Profile $profile): JsonResponse
     {
         $this->denyAccessUnlessGranted('edit', $profile->getRootProfile());
-        
+
         $profileAssociation = $em->getRepository(ProfileAssociation::class)
             ->findOneBy(['profile' => $profile->getId(), 'class' => $class->getId()]);
 
@@ -1184,8 +1184,8 @@ class ProfileController extends AbstractController
 
         $newProfile->setCreator($this->getUser());
         $newProfile->setModifier($this->getUser());
-        $newProfile->setCreationTime(new \DateTime('now'));
-        $newProfile->setModificationTime(new \DateTime('now'));
+        $newProfile->setCreationTime(new \DateTimeImmutable('now'));
+        $newProfile->setModificationTime(new \DateTimeImmutable('now'));
 
         foreach ($profile->getTextProperties() as $textProperty) {
             $newTextProperty = clone $textProperty;
@@ -1239,9 +1239,9 @@ class ProfileController extends AbstractController
         if (is_null($textPropertyJustification)) {
             $textPropertyJustification = new TextProperty();
             $textPropertyJustification->setCreator($this->getUser());
-            $textPropertyJustification->setCreationTime(new \DateTime('now'));
+            $textPropertyJustification->setCreationTime(new \DateTimeImmutable('now'));
             $textPropertyJustification->setModifier($this->getUser());
-            $textPropertyJustification->setModificationTime(new \DateTime('now'));
+            $textPropertyJustification->setModificationTime(new \DateTimeImmutable('now'));
             $textPropertyJustification->setProfileAssociation($profileAssociation);
             $textPropertyJustification->setNamespaceForVersion($profileAssociation->getEntityNamespaceForVersion());
             $textPropertyJustification->setSystemType($systemTypeJustification);
@@ -1252,7 +1252,7 @@ class ProfileController extends AbstractController
         if ($formJustification->isSubmitted() && $formJustification->isValid()) {
             $textPropertyJustification = $formJustification->getData();
             $textPropertyJustification->setModifier($this->getUser());
-            $textPropertyJustification->setModificationTime(new \DateTime('now'));
+            $textPropertyJustification->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($textPropertyJustification);
             $em->flush();
 
@@ -1271,9 +1271,9 @@ class ProfileController extends AbstractController
         if (is_null($textPropertyUseCase)) {
             $textPropertyUseCase = new TextProperty();
             $textPropertyUseCase->setCreator($this->getUser());
-            $textPropertyUseCase->setCreationTime(new \DateTime('now'));
+            $textPropertyUseCase->setCreationTime(new \DateTimeImmutable('now'));
             $textPropertyUseCase->setModifier($this->getUser());
-            $textPropertyUseCase->setModificationTime(new \DateTime('now'));
+            $textPropertyUseCase->setModificationTime(new \DateTimeImmutable('now'));
             $textPropertyUseCase->setProfileAssociation($profileAssociation);
             $textPropertyUseCase->setNamespaceForVersion($profileAssociation->getEntityNamespaceForVersion());
             $textPropertyUseCase->setSystemType($systemTypeUseCase);
@@ -1284,7 +1284,7 @@ class ProfileController extends AbstractController
         if ($formUseCase->isSubmitted() && $formUseCase->isValid()) {
             $textPropertyUseCase = $formUseCase->getData();
             $textPropertyUseCase->setModifier($this->getUser());
-            $textPropertyUseCase->setModificationTime(new \DateTime('now'));
+            $textPropertyUseCase->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($textPropertyUseCase);
             $em->flush();
 
@@ -1303,9 +1303,9 @@ class ProfileController extends AbstractController
         if (is_null($textPropertyNote)) {
             $textPropertyNote = new TextProperty();
             $textPropertyNote->setCreator($this->getUser());
-            $textPropertyNote->setCreationTime(new \DateTime('now'));
+            $textPropertyNote->setCreationTime(new \DateTimeImmutable('now'));
             $textPropertyNote->setModifier($this->getUser());
-            $textPropertyNote->setModificationTime(new \DateTime('now'));
+            $textPropertyNote->setModificationTime(new \DateTimeImmutable('now'));
             $textPropertyNote->setProfileAssociation($profileAssociation);
             $textPropertyNote->setNamespaceForVersion($profileAssociation->getEntityNamespaceForVersion());
             $textPropertyNote->setSystemType($systemTypeNote);
@@ -1316,7 +1316,7 @@ class ProfileController extends AbstractController
         if ($formNote->isSubmitted() && $formNote->isValid()) {
             $textPropertyNote = $formNote->getData();
             $textPropertyNote->setModifier($this->getUser());
-            $textPropertyNote->setModificationTime(new \DateTime('now'));
+            $textPropertyNote->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($textPropertyNote);
             $em->flush();
 
@@ -1333,9 +1333,9 @@ class ProfileController extends AbstractController
         // First $textPropertyNewExample is only for add
         $textPropertyNewExample = new TextProperty();
         $textPropertyNewExample->setCreator($this->getUser());
-        $textPropertyNewExample->setCreationTime(new \DateTime('now'));
+        $textPropertyNewExample->setCreationTime(new \DateTimeImmutable('now'));
         $textPropertyNewExample->setModifier($this->getUser());
-        $textPropertyNewExample->setModificationTime(new \DateTime('now'));
+        $textPropertyNewExample->setModificationTime(new \DateTimeImmutable('now'));
         $textPropertyNewExample->setProfileAssociation($profileAssociation);
         $textPropertyNewExample->setNamespaceForVersion($profileAssociation->getEntityNamespaceForVersion());
         $textPropertyNewExample->setSystemType($systemTypeExample);
@@ -1345,7 +1345,7 @@ class ProfileController extends AbstractController
         if ($formNewExample->isSubmitted() && $formNewExample->isValid()) {
             $textPropertyNewExample = $formNewExample->getData();
             $textPropertyNewExample->setModifier($this->getUser());
-            $textPropertyNewExample->setModificationTime(new \DateTime('now'));
+            $textPropertyNewExample->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($textPropertyNewExample);
             $em->flush();
 
@@ -1373,7 +1373,7 @@ class ProfileController extends AbstractController
             if ($formExample->isSubmitted() && $formExample->isValid()) {
                 $textPropertyExample = $formExample->getData();
                 $textPropertyExample->setModifier($this->getUser());
-                $textPropertyExample->setModificationTime(new \DateTime('now'));
+                $textPropertyExample->setModificationTime(new \DateTimeImmutable('now'));
                 $em->persist($textPropertyExample);
                 $em->flush();
 

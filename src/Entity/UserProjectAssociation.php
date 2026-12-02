@@ -9,13 +9,14 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 use App\Entity\User;
 use App\Entity\Project;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class UserProjectAssociation.
@@ -44,13 +45,13 @@ class UserProjectAssociation
     private int $permission;
 
     #[ORM\Column(type: 'date', nullable: true)]
-    private ?DateTime $startDate = null;
+    private ?DateTimeImmutable $startDate = null;
 
     #[ORM\Column(type: 'date', nullable: true)]
-    private ?DateTime $endDate = null;
+    private ?DateTimeImmutable $endDate = null;
 
     #[ORM\OneToMany(targetEntity: EntityUserProjectAssociation::class, mappedBy: 'userProjectAssociation')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private Collection $entityUserProjectAssociations;
 
     #[ORM\Column(type: 'text', nullable: true)]
@@ -59,16 +60,16 @@ class UserProjectAssociation
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'creator', referencedColumnName: 'pk_user', nullable: false)]
     private User $creator;
-    
+
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(nullable: false, options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column(nullable: true)]
-    private ?DateTime $modificationTime = null;
+    private ?DateTimeImmutable $modificationTime = null;
 
     public function getId()
     {
@@ -96,7 +97,7 @@ class UserProjectAssociation
     }
 
     /**
-     * @return DateTime
+     * @return DateTimeImmutable
      */
     public function getStartDate()
     {
@@ -130,7 +131,7 @@ class UserProjectAssociation
     }
 
     /**
-     * @return \DateTime
+     * @return \DateTimeImmutable
      */
     public function getCreationTime()
     {
@@ -138,7 +139,7 @@ class UserProjectAssociation
     }
 
     /**
-     * @return \DateTime
+     * @return \DateTimeImmutable
      */
     public function getModificationTime()
     {
@@ -214,7 +215,7 @@ class UserProjectAssociation
     }
 
     /**
-     * @param \DateTime $creationTime
+     * @param \DateTimeImmutable $creationTime
      */
     public function setCreationTime($creationTime)
     {
@@ -222,7 +223,7 @@ class UserProjectAssociation
     }
 
     /**
-     * @param \DateTime $modificationTime
+     * @param \DateTimeImmutable $modificationTime
      */
     public function setModificationTime($modificationTime)
     {

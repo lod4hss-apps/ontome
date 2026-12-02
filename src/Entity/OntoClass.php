@@ -10,12 +10,13 @@
 namespace App\Entity;
 
 use App\Utils\StringUtils;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class OntoClass.
@@ -38,12 +39,12 @@ class OntoClass
     #[ORM\Column(type: 'text', name: 'identifier_in_uri')]
     private string $identifierInURI;
 
-    // A non-persisted field that's used to know if the $identifierInNamespace field is manually set by the user 
+    // A non-persisted field that's used to know if the $identifierInNamespace field is manually set by the user
     // or automatically set by a trigger in the database
     private bool $isManualIdentifier;
 
     #[ORM\OneToMany(targetEntity: OntoClassVersion::class, mappedBy: 'class', cascade: ['persist'])]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $classVersions;
 
     #[ORM\Column(type: 'text', nullable: true)]
@@ -65,11 +66,11 @@ class OntoClass
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     #[ORM\OneToMany(targetEntity: ClassAssociation::class, mappedBy: 'childClass')]
     private Collection $childClassAssociations;
@@ -86,22 +87,22 @@ class OntoClass
     #[Assert\Valid]
     #[Assert\NotNull]
     #[ORM\OneToMany(targetEntity: Label::class, mappedBy: 'class', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $labels;
 
     #[Assert\Valid]
     #[Assert\NotNull]
     #[ORM\OneToMany(targetEntity: TextProperty::class, mappedBy: 'class', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC', 'creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending, 'creationTime' => \SortDirection::Descending])]
     private Collection $textProperties;
 
     #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'class')]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $comments;
 
     #[Assert\Valid]
     #[ORM\OneToMany(targetEntity: ProfileAssociation::class, mappedBy: 'class', cascade: ['persist'])]
-    #[ORM\OrderBy(['systemType' => 'ASC'])]
+    #[ORM\OrderBy(['systemType' => \SortDirection::Ascending])]
     private Collection $profileAssociations;
 
     #[ORM\Column(options: ['default' => false])]
@@ -469,7 +470,7 @@ class OntoClass
         $cvCollection = $this->getClassVersions();
         // filtrer que les NS qui ont bien published_at rempli
         $cvCollection = $cvCollection->filter(
-            fn (OntoClassVersion $classVersion) => 
+            fn (OntoClassVersion $classVersion) =>
             !is_null($classVersion->getNamespaceForVersion()->getPublishedAt())
             );
 

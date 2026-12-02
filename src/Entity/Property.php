@@ -10,12 +10,13 @@
 namespace App\Entity;
 
 use App\Utils\StringUtils;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class Property.
@@ -53,11 +54,11 @@ class Property
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $notes = null;
@@ -67,28 +68,28 @@ class Property
     private bool $isManualIdentifier;
 
     #[ORM\OneToMany(targetEntity: PropertyVersion::class, mappedBy: 'property', cascade: ['persist'])]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $propertyVersions;
 
     #[Assert\Valid]
     #[Assert\NotNull]
     #[ORM\OneToMany(targetEntity: TextProperty::class, mappedBy: 'property', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $textProperties;
 
     #[Assert\Valid]
     #[Assert\NotNull]
     #[ORM\OneToMany(targetEntity: Label::class, mappedBy: 'property', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $labels;
 
     #[Assert\Valid]
     #[ORM\OneToMany(targetEntity: ProfileAssociation::class, mappedBy: 'property', cascade: ['persist'])]
-    #[ORM\OrderBy(['systemType' => 'ASC'])]
+    #[ORM\OrderBy(['systemType' => \SortDirection::Ascending])]
     private Collection $profileAssociations;
 
     #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'property')]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $comments;
 
     #[ORM\OneToMany(targetEntity: \PropertyAssociation::class, mappedBy: 'childProperty')]

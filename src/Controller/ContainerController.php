@@ -130,8 +130,8 @@ class ContainerController extends AbstractController
         $newLabel->setIsStandardLabelForLanguage(true);
         $newLabel->setCreator($this->getUser());
         $newLabel->setModifier($this->getUser());
-        $newLabel->setCreationTime(new \DateTime());
-        $newLabel->setModificationTime(new \DateTime());
+        $newLabel->setCreationTime(new \DateTimeImmutable());
+        $newLabel->setModificationTime(new \DateTimeImmutable());
 
         $newContainer = new Container();
         $newContainer->setLabel($newLabel);
@@ -139,8 +139,8 @@ class ContainerController extends AbstractController
         $newContainer->setIsOngoing(true);
         $newContainer->setCreator($this->getUser());
         $newContainer->setModifier($this->getUser());
-        $newContainer->setCreationTime(new \DateTime());
-        $newContainer->setModificationTime(new \DateTime());
+        $newContainer->setCreationTime(new \DateTimeImmutable());
+        $newContainer->setModificationTime(new \DateTimeImmutable());
 
         $em->persist($newLabel);
         $em->persist($newContainer);
@@ -173,7 +173,7 @@ class ContainerController extends AbstractController
 
         $container->addNamespace($namespace);
         $container->setModifier($this->getUser());
-        $container->setModificationTime(new \DateTime());
+        $container->setModificationTime(new \DateTimeImmutable());
 
         $em->persist($container);
         $em->flush();
@@ -200,7 +200,7 @@ class ContainerController extends AbstractController
 
         $container->removeNamespace($namespace);
         $container->setModifier($this->getUser());
-        $container->setModificationTime(new \DateTime());
+        $container->setModificationTime(new \DateTimeImmutable());
 
         $em->persist($container);
         $em->flush();

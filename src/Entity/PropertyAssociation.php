@@ -9,12 +9,13 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class PropertyAssociation.
@@ -63,26 +64,26 @@ class PropertyAssociation
     #[Assert\NotNull]
     #[Assert\Valid]
     #[ORM\OneToMany(targetEntity: TextProperty::class, mappedBy: 'propertyAssociation', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $textProperties;
 
     #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'propertyAssociation')]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $comments;
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'creator', referencedColumnName: 'pk_user', nullable: false)]
     private User $creator;
-    
+
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     /**
      * PropertyAssociation constructor.

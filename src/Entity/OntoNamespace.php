@@ -9,11 +9,12 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class OntoNamespace.
@@ -37,35 +38,35 @@ class OntoNamespace
 
     #[Assert\Url]
     #[ORM\Column(type: 'text', nullable: true)]
-    private ?string $originalNamespaceURI = null; 
+    private ?string $originalNamespaceURI = null;
 
     #[Assert\Length(
-        min: 1, 
-        max: 6, 
-        minMessage: 'Your class prefix must be at least {{ limit }} characters long', 
+        min: 1,
+        max: 6,
+        minMessage: 'Your class prefix must be at least {{ limit }} characters long',
         maxMessage: 'Your class prefix cannot be longer than {{ limit }} characters'
         )]
     #[ORM\Column(type: 'string', length: 10, nullable: true)]
     private ?string $classPrefix = null;
 
     #[Assert\Length(
-        min: 1, 
-        max: 6, 
-        minMessage: 'Your property prefix must be at least {{ limit }} characters long', 
+        min: 1,
+        max: 6,
+        minMessage: 'Your property prefix must be at least {{ limit }} characters long',
         maxMessage: 'Your property prefix cannot be longer than {{ limit }} characters'
         )]
     #[ORM\Column(type: 'string', length: 10, nullable: true)]
     private ?string $propertyPrefix = null;
 
     #[Assert\GreaterThanOrEqual(
-        value: 0, 
+        value: 0,
         message: 'Your current class number should be greater than or equal to 0.'
         )]
     #[ORM\Column(nullable: true)]
     private ?int $currentClassNumber = null;
 
     #[Assert\GreaterThanOrEqual(
-        value: 0, 
+        value: 0,
         message: 'Your current property number should be greater than or equal to 0.'
         )]
     #[ORM\Column(nullable: true)]
@@ -102,13 +103,13 @@ class OntoNamespace
     private string $standardLabel;
 
     #[ORM\Column(nullable: true)]
-    private ?DateTime $publishedAt = null;
+    private ?DateTimeImmutable $publishedAt = null;
 
     #[ORM\Column(nullable: true)]
-    private ?DateTime $deprecatedAt = null;
+    private ?DateTimeImmutable $deprecatedAt = null;
 
     #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'namespace')]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $comments;
 
     #[ORM\Column(type: 'text', nullable: true)]
@@ -124,21 +125,21 @@ class OntoNamespace
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     #[Assert\Length(
-        min: 1, 
-        max: 10, 
-        minMessage: 'Your root namespace prefix must be at least {{ limit }} characters long', 
+        min: 1,
+        max: 10,
+        minMessage: 'Your root namespace prefix must be at least {{ limit }} characters long',
         maxMessage: 'Your root namespace prefix cannot be longer than {{ limit }} characters'
         )]
     #[Assert\Regex(
-        pattern: '/^[a-z0-9](-?[a-z0-9])*$/', 
-        match: true, 
+        pattern: '/^[a-z0-9](-?[a-z0-9])*$/',
+        match: true,
         message: 'Your prefix can only contain alphanumeric characters without accents and dashes'
         )]
     #[Assert\NotNull(groups: ['RequirePrefix'])]
@@ -158,29 +159,29 @@ class OntoNamespace
     #[Assert\Valid]
     #[Assert\NotBlank]
     #[ORM\OneToMany(targetEntity: Label::class, mappedBy: 'namespace', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $labels;
 
     #[Assert\Valid]
     #[Assert\NotNull]
     #[ORM\OneToMany(targetEntity: TextProperty::class, mappedBy: 'namespace', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $textProperties;
 
     #[ORM\OneToMany(targetEntity: ClassAssociation::class, mappedBy: 'namespaceForVersion')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private Collection $classAssociations;
 
     #[ORM\OneToMany(targetEntity: EntityAssociation::class, mappedBy: 'namespaceForVersion')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private Collection $entityAssociations;
 
     #[ORM\OneToMany(targetEntity: PropertyAssociation::class, mappedBy: 'namespaceForVersion')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private Collection $propertyAssociations;
 
     #[ORM\OneToMany(targetEntity: \EntityUserProjectAssociation::class, mappedBy: 'namespace')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private $namespaceUserProjectAssociation;
 
     #[ORM\OneToMany(targetEntity: ProjectAssociation::class, mappedBy: 'namespace')]
@@ -190,19 +191,19 @@ class OntoNamespace
     private Collection $childVersions;
 
     #[ORM\OneToMany(targetEntity: ReferencedNamespaceAssociation::class, mappedBy: 'namespace')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private Collection $referencedNamespaceAssociations;
 
     #[ORM\OneToMany(targetEntity: OntoClassVersion::class, mappedBy: 'namespaceForVersion')]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $classVersions;
 
     #[ORM\OneToMany(targetEntity: PropertyVersion::class, mappedBy: 'namespaceForVersion')]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $propertyVersions;
 
     #[ORM\ManyToMany(targetEntity: Container::class, mappedBy: 'namespaces')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private Collection $containers;
 
     public function getCurrentClassNumber()

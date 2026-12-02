@@ -211,8 +211,8 @@ class PropertyController extends AbstractController
         $propertyVersion->setIsDomainIdentification(false);
         $propertyVersion->setCreator($this->getUser());
         $propertyVersion->setModifier($this->getUser());
-        $propertyVersion->setCreationTime(new \DateTime('now'));
-        $propertyVersion->setModificationTime(new \DateTime('now'));
+        $propertyVersion->setCreationTime(new \DateTimeImmutable('now'));
+        $propertyVersion->setModificationTime(new \DateTimeImmutable('now'));
 
         $scopeNote = new TextProperty();
         $scopeNote->setProperty($property);
@@ -220,8 +220,8 @@ class PropertyController extends AbstractController
         $scopeNote->setNamespaceForVersion($this->getUser()->getCurrentOngoingNamespace());
         $scopeNote->setCreator($this->getUser());
         $scopeNote->setModifier($this->getUser());
-        $scopeNote->setCreationTime(new \DateTime('now'));
-        $scopeNote->setModificationTime(new \DateTime('now'));
+        $scopeNote->setCreationTime(new \DateTimeImmutable('now'));
+        $scopeNote->setModificationTime(new \DateTimeImmutable('now'));
 
         $property->addTextProperty($scopeNote);
 
@@ -231,8 +231,8 @@ class PropertyController extends AbstractController
         $label->setIsStandardLabelForLanguage(true);
         $label->setCreator($this->getUser());
         $label->setModifier($this->getUser());
-        $label->setCreationTime(new \DateTime('now'));
-        $label->setModificationTime(new \DateTime('now'));
+        $label->setCreationTime(new \DateTimeImmutable('now'));
+        $label->setModificationTime(new \DateTimeImmutable('now'));
 
         $property->addLabel($label);
         if ($type == 'outgoing') {
@@ -342,18 +342,18 @@ class PropertyController extends AbstractController
 
             $property->setCreator($this->getUser());
             $property->setModifier($this->getUser());
-            $property->setCreationTime(new \DateTime('now'));
-            $property->setModificationTime(new \DateTime('now'));
+            $property->setCreationTime(new \DateTimeImmutable('now'));
+            $property->setModificationTime(new \DateTimeImmutable('now'));
 
             if ($property->getTextProperties()->containsKey(1)) {
-                $property->getTextProperties()[1]->setCreationTime(new \DateTime('now'));
-                $property->getTextProperties()[1]->setModificationTime(new \DateTime('now'));
+                $property->getTextProperties()[1]->setCreationTime(new \DateTimeImmutable('now'));
+                $property->getTextProperties()[1]->setModificationTime(new \DateTimeImmutable('now'));
                 $property->getTextProperties()[1]->setSystemType($systemTypeExample);
                 // $property->getTextProperties()[1]->addNamespace($this->getUser()->getCurrentOngoingNamespace());TODO: delete this line after successful test of the SolutionD branch
                 $property->getTextProperties()[1]->setNamespaceForVersion($this->getUser()->getCurrentOngoingNamespace());
                 $property->getTextProperties()[1]->setProperty($property);
             }
-            
+
             $em->persist($property);
             $em->flush();
 
@@ -361,7 +361,7 @@ class PropertyController extends AbstractController
                 'id' => $property->getId(),
             ]);
         }
-        
+
         $template = null;
         if ($type == 'outgoing') {
             $template = 'property/newOutgoing.html.twig';
@@ -649,8 +649,8 @@ class PropertyController extends AbstractController
 
         $propertyVersion->setCreator($this->getUser());
         $propertyVersion->setModifier($this->getUser());
-        $propertyVersion->setCreationTime(new \DateTime('now'));
-        $propertyVersion->setModificationTime(new \DateTime('now'));
+        $propertyVersion->setCreationTime(new \DateTimeImmutable('now'));
+        $propertyVersion->setModificationTime(new \DateTimeImmutable('now'));
 
         if (!is_null($propertyVersion->getDomain())) {
             $defaultDomain = $propertyVersion->getDomain()->getId();
@@ -701,7 +701,7 @@ class PropertyController extends AbstractController
             } else {
                 $property->updateIdentifierInUri();
             }
-            
+
             $em->persist($property);
             $em->persist($propertyVersion);
             $em->flush();
@@ -717,7 +717,7 @@ class PropertyController extends AbstractController
         $formUriIdentifier = $this->createForm(PropertyEditUriIdentifierForm::class, $property);
         $formUriIdentifier->handleRequest($request);
         if ($formUriIdentifier->isSubmitted() && $formUriIdentifier->isValid()) {
-            
+
             $em->persist($property);
             $em->flush();
 
@@ -908,7 +908,7 @@ class PropertyController extends AbstractController
             if (in_array($statusId, [26, 27, 28, 37], true)) {
                 $propertyVersion->setValidationStatus($newValidationStatus);
                 $propertyVersion->setModifier($this->getUser());
-                $propertyVersion->setModificationTime(new \DateTime('now'));
+                $propertyVersion->setModificationTime(new \DateTimeImmutable('now'));
 
                 // Validation request && minimum not reached => all related candidate entities (txtp, lbl) must be "validation request"
                 if ($statusId == 28 && !$isMinimumRequirementReached) {
@@ -935,7 +935,7 @@ class PropertyController extends AbstractController
                         foreach ($entitiesCandidates as $entitieCandidate) {
                             $entitieCandidate->setValidationStatus($newValidationStatus);
                             $entitieCandidate->setModifier($this->getUser());
-                            $entitieCandidate->setModificationTime(new \DateTime('now'));
+                            $entitieCandidate->setModificationTime(new \DateTimeImmutable('now'));
                             $em->persist($entitieCandidate);
                         }
                     }
@@ -962,7 +962,7 @@ class PropertyController extends AbstractController
                         foreach ($validatedEntities as $entityValidated) {
                             $entityValidated->setValidationStatus($validationRequestStatus);
                             $entityValidated->setModifier($this->getUser());
-                            $entityValidated->setModificationTime(new \DateTime('now'));
+                            $entityValidated->setModificationTime(new \DateTimeImmutable('now'));
                             $em->persist($entityValidated);
                         }
                     }
@@ -999,7 +999,7 @@ class PropertyController extends AbstractController
                         foreach ($validatedEntities as $entityValidated) {
                             $entityValidated->setValidationStatus($underRevisionStatus);
                             $entityValidated->setModifier($this->getUser());
-                            $entityValidated->setModificationTime(new \DateTime('now'));
+                            $entityValidated->setModificationTime(new \DateTimeImmutable('now'));
                             $em->persist($entityValidated);
                         }
                     }

@@ -33,11 +33,11 @@ class ClassAssociationController extends AbstractController
 
     #[Route(path: '/parent-class-association/new/{childClass}', name: 'new_parent_class_form', requirements: ['childClass' => '^[0-9]+$'])]
     public function newParentAction(
-        Request $request, 
+        Request $request,
         EntityManagerInterface $em,
-        OntoClass $childClass, 
-        ClassRepository $classRepository, 
-        ClassVersionRepository $classVersionRepository, 
+        OntoClass $childClass,
+        ClassRepository $classRepository,
+        ClassVersionRepository $classVersionRepository,
         NamespaceRepository $namespaceRepository
         )
     {
@@ -54,8 +54,8 @@ class ClassAssociationController extends AbstractController
         $justification->setNamespaceForVersion($this->getUser()->getCurrentOngoingNamespace());
         $justification->setCreator($this->getUser());
         $justification->setModifier($this->getUser());
-        $justification->setCreationTime(new \DateTime('now'));
-        $justification->setModificationTime(new \DateTime('now'));
+        $justification->setCreationTime(new \DateTimeImmutable('now'));
+        $justification->setModificationTime(new \DateTimeImmutable('now'));
 
         $classAssociation->addTextProperty($justification);
         $classAssociation->setChildClass($childClass);
@@ -93,12 +93,12 @@ class ClassAssociationController extends AbstractController
             );
             $classAssociation->setCreator($this->getUser());
             $classAssociation->setModifier($this->getUser());
-            $classAssociation->setCreationTime(new \DateTime('now'));
-            $classAssociation->setModificationTime(new \DateTime('now'));
+            $classAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $classAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             if ($classAssociation->getTextProperties()->containsKey(1)) {
-                $classAssociation->getTextProperties()[1]->setCreationTime(new \DateTime('now'));
-                $classAssociation->getTextProperties()[1]->setModificationTime(new \DateTime('now'));
+                $classAssociation->getTextProperties()[1]->setCreationTime(new \DateTimeImmutable('now'));
+                $classAssociation->getTextProperties()[1]->setModificationTime(new \DateTimeImmutable('now'));
                 $classAssociation->getTextProperties()[1]->setSystemType($systemTypeExample);
                 $classAssociation->getTextProperties()[1]->setNamespaceForVersion($this->getUser()->getCurrentOngoingNamespace());
                 $classAssociation->getTextProperties()[1]->setClassAssociation($classAssociation);
@@ -182,7 +182,7 @@ class ClassAssociationController extends AbstractController
             $classAssociation->setParentClassNamespace($parentClassNamespace);
             $classAssociation = $form->getData();
             $classAssociation->setModifier($this->getUser());
-            $classAssociation->setModificationTime(new \DateTime('now'));
+            $classAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             $em->persist($classAssociation);
             $em->flush();
@@ -247,7 +247,7 @@ class ClassAssociationController extends AbstractController
             if (in_array($statusId, [26, 27, 28, 37], true)) {
                 $classAssociation->setValidationStatus($newValidationStatus);
                 $classAssociation->setModifier($this->getUser());
-                $classAssociation->setModificationTime(new \DateTime('now'));
+                $classAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                 $em->persist($classAssociation);
 

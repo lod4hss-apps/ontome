@@ -45,6 +45,7 @@ use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Doctrine\Common\Collections\Order;
 
 class NamespaceController extends AbstractController
 {
@@ -87,12 +88,12 @@ class NamespaceController extends AbstractController
         $description->setSystemType($systemTypeDescription);
         $description->setCreator($this->getUser());
         $description->setModifier($this->getUser());
-        $description->setCreationTime(new \DateTime('now'));
-        $description->setModificationTime(new \DateTime('now'));
+        $description->setCreationTime(new \DateTimeImmutable('now'));
+        $description->setModificationTime(new \DateTimeImmutable('now'));
 
         $namespace->addTextProperty($description);
 
-        $now = new \DateTime();
+        $now = new \DateTimeImmutable();
 
         $namespace->setCreator($this->getUser());
         $namespace->setModifier($this->getUser());
@@ -101,8 +102,8 @@ class NamespaceController extends AbstractController
         $namespaceLabel->setLanguageIsoCode('en');
         $namespaceLabel->setCreator($this->getUser());
         $namespaceLabel->setModifier($this->getUser());
-        $namespaceLabel->setCreationTime(new \DateTime('now'));
-        $namespaceLabel->setModificationTime(new \DateTime('now'));
+        $namespaceLabel->setCreationTime(new \DateTimeImmutable('now'));
+        $namespaceLabel->setModificationTime(new \DateTimeImmutable('now'));
 
         $namespace->addLabel($namespaceLabel);
 
@@ -142,8 +143,8 @@ class NamespaceController extends AbstractController
             $namespace->setTopLevelNamespace($namespace);
             $namespace->setCreator($this->getUser());
             $namespace->setModifier($this->getUser());
-            $namespace->setCreationTime(new \DateTime('now'));
-            $namespace->setModificationTime(new \DateTime('now'));
+            $namespace->setCreationTime(new \DateTimeImmutable('now'));
+            $namespace->setModificationTime(new \DateTimeImmutable('now'));
             $namespace->setIsTopLevelNamespace(true);
             $namespace->setIsOngoing(false);
 
@@ -161,8 +162,8 @@ class NamespaceController extends AbstractController
                     $referencedNamespaceAssociation->setReferencedNamespace($referenceNamespace);
                     $referencedNamespaceAssociation->setCreator($this->getUser());
                     $referencedNamespaceAssociation->setModifier($this->getUser());
-                    $referencedNamespaceAssociation->setCreationTime(new \DateTime('now'));
-                    $referencedNamespaceAssociation->setModificationTime(new \DateTime('now'));
+                    $referencedNamespaceAssociation->setCreationTime(new \DateTimeImmutable('now'));
+                    $referencedNamespaceAssociation->setModificationTime(new \DateTimeImmutable('now'));
                     $ongoingNamespace->addReferenceNamespaceAssociation($referencedNamespaceAssociation);
                     $em->persist($referencedNamespaceAssociation);
                 }
@@ -184,16 +185,16 @@ class NamespaceController extends AbstractController
             $ongoingNamespace->setReferencedVersion($namespace);
             $ongoingNamespace->setCreator($this->getUser());
             $ongoingNamespace->setModifier($this->getUser());
-            $ongoingNamespace->setCreationTime(new \DateTime('now'));
-            $ongoingNamespace->setModificationTime(new \DateTime('now'));
+            $ongoingNamespace->setCreationTime(new \DateTimeImmutable('now'));
+            $ongoingNamespace->setModificationTime(new \DateTimeImmutable('now'));
 
             $ongoingNamespaceLabel->setIsStandardLabelForLanguage(true);
             $ongoingNamespaceLabel->setLabel($namespaceLabel->getLabel().' ongoing');
             $ongoingNamespaceLabel->setLanguageIsoCode($namespaceLabel->getLanguageIsoCode());
             $ongoingNamespaceLabel->setCreator($this->getUser());
             $ongoingNamespaceLabel->setModifier($this->getUser());
-            $ongoingNamespaceLabel->setCreationTime(new \DateTime('now'));
-            $ongoingNamespaceLabel->setModificationTime(new \DateTime('now'));
+            $ongoingNamespaceLabel->setCreationTime(new \DateTimeImmutable('now'));
+            $ongoingNamespaceLabel->setModificationTime(new \DateTimeImmutable('now'));
             $ongoingNamespace->addLabel($ongoingNamespaceLabel);
             $ongoingDescription = clone $description;
             $ongoingDescription->setNamespace($ongoingNamespace);
@@ -204,8 +205,8 @@ class NamespaceController extends AbstractController
             $contributors->setSystemType($systemTypeContributors);
             $contributors->setCreator($this->getUser());
             $contributors->setModifier($this->getUser());
-            $contributors->setCreationTime(new \DateTime('now'));
-            $contributors->setModificationTime(new \DateTime('now'));
+            $contributors->setCreationTime(new \DateTimeImmutable('now'));
+            $contributors->setModificationTime(new \DateTimeImmutable('now'));
             $ongoingNamespace->addTextProperty($contributors);
 
             // Créer les entity_to_user_project pour les activer par défaut
@@ -218,8 +219,8 @@ class NamespaceController extends AbstractController
                 $eupa->setSystemType($systemTypeSelected);
                 $eupa->setCreator($this->getUser());
                 $eupa->setModifier($this->getUser());
-                $eupa->setCreationTime(new \DateTime('now'));
-                $eupa->setModificationTime(new \DateTime('now'));
+                $eupa->setCreationTime(new \DateTimeImmutable('now'));
+                $eupa->setModificationTime(new \DateTimeImmutable('now'));
                 $em->persist($eupa);
             }
 
@@ -232,7 +233,7 @@ class NamespaceController extends AbstractController
             ]);
         }
 
-        $rootNamespaces = $namespaceRepository->findBy(['isTopLevelNamespace' => true], ['standardLabel' => 'ASC']);
+        $rootNamespaces = $namespaceRepository->findBy(['isTopLevelNamespace' => true], ['standardLabel' => \SortDirection::Ascending]);
         $rootNamespaces = array_filter($rootNamespaces, fn ($v) => $v->getId() != 5);
 
         return $this->render('namespace/new.html.twig', [
@@ -426,8 +427,8 @@ class NamespaceController extends AbstractController
         $newNamespaceLabel->setLanguageIsoCode('en');
         $newNamespaceLabel->setCreator($this->getUser());
         $newNamespaceLabel->setModifier($this->getUser());
-        $newNamespaceLabel->setCreationTime(new \DateTime('now'));
-        $newNamespaceLabel->setModificationTime(new \DateTime('now'));
+        $newNamespaceLabel->setCreationTime(new \DateTimeImmutable('now'));
+        $newNamespaceLabel->setModificationTime(new \DateTimeImmutable('now'));
         $newNamespaceLabel->setLabel(str_replace(' ongoing', '', $namespace->getStandardLabel()));
 
         $newNamespace->addLabel($newNamespaceLabel);
@@ -593,8 +594,8 @@ class NamespaceController extends AbstractController
             $referencedNamespaceAssociation->setReferencedNamespace($referencedNamespace);
             $referencedNamespaceAssociation->setCreator($this->getUser());
             $referencedNamespaceAssociation->setModifier($this->getUser());
-            $referencedNamespaceAssociation->setCreationTime(new \DateTime('now'));
-            $referencedNamespaceAssociation->setModificationTime(new \DateTime('now'));
+            $referencedNamespaceAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $referencedNamespaceAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             $em->persist($referencedNamespaceAssociation);
             $em->flush();
@@ -850,7 +851,7 @@ class NamespaceController extends AbstractController
         $namespaceDate = $namespace->getPublishedAt();
         if ($namespace->getIsOngoing() or is_null($namespaceDate)) {
             $namespaceStatut = 'Ongoing';
-            $namespaceDate = new \DateTime();
+            $namespaceDate = new \DateTimeImmutable();
         }
         $section->addText(date_format($namespaceDate, 'Y/m/d'), null, $paragrapheCentre);
         $section->addTextBreak(5);

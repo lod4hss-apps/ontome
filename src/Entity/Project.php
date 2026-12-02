@@ -9,11 +9,12 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class Project.
@@ -29,10 +30,10 @@ class Project
     private int $id;
 
     #[ORM\Column(type: 'date', nullable: true)]
-    private ?DateTime $startDate = null;
+    private ?DateTimeImmutable $startDate = null;
 
     #[ORM\Column(type: 'date', nullable: true)]
-    private ?DateTime $endDate = null;
+    private ?DateTimeImmutable $endDate = null;
 
     #[ORM\Column(type: 'text', nullable: true)]
     private ?string $notes = null;
@@ -55,28 +56,28 @@ class Project
     #[ORM\JoinColumn(name: 'creator', referencedColumnName: 'pk_user', nullable: false)]
     private User $creator;
 
-    
+
     #[Assert\NotBlank]
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     #[Assert\Valid]
     #[Assert\NotNull]
     #[ORM\OneToMany(targetEntity: TextProperty::class, mappedBy: 'project', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $textProperties;
 
     #[Assert\Valid]
     #[Assert\NotBlank]
     #[ORM\OneToMany(targetEntity: Label::class, mappedBy: 'project', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $labels;
 
     #[ORM\OneToMany(targetEntity: Project::class, mappedBy: 'parentProject')]

@@ -107,7 +107,7 @@ class TextPropertyController extends AbstractController
             $objectType = 'namespace';
             $redirectToRoute = 'namespace_edit';
             // 31 = owl:versionInfo -> back to identification tab and not definition tab
-            if($textProperty->getSystemType()->getId() == 31){ 
+            if($textProperty->getSystemType()->getId() == 31){
                 $redirectToRouteFragment = 'identification';
             } else {
                 $redirectToRouteFragment = 'definition';
@@ -349,8 +349,8 @@ class TextPropertyController extends AbstractController
         $textProperty->setSystemType($systemType);
         $textProperty->setCreator($this->getUser());
         $textProperty->setModifier($this->getUser());
-        $textProperty->setCreationTime(new \DateTime('now'));
-        $textProperty->setModificationTime(new \DateTime('now'));
+        $textProperty->setCreationTime(new \DateTimeImmutable('now'));
+        $textProperty->setModificationTime(new \DateTimeImmutable('now'));
 
         $form = $this->createForm(TextPropertyForm::class, $textProperty, ['systemType' => $textProperty->getSystemType()->getId(), 'objectType' => $object]);
 
@@ -366,9 +366,9 @@ class TextPropertyController extends AbstractController
 
             $textProperty->setCreator($this->getUser());
             $textProperty->setModifier($this->getUser());
-            $textProperty->setCreationTime(new \DateTime('now'));
-            $textProperty->setModificationTime(new \DateTime('now'));
-            
+            $textProperty->setCreationTime(new \DateTimeImmutable('now'));
+            $textProperty->setModificationTime(new \DateTimeImmutable('now'));
+
             $em->persist($textProperty);
             $em->flush();
 
@@ -445,7 +445,7 @@ class TextPropertyController extends AbstractController
             if (in_array($statusId, [26, 27, 28, 37], true)) {
                 $textProperty->setValidationStatus($newValidationStatus);
                 $textProperty->setModifier($this->getUser());
-                $textProperty->setModificationTime(new \DateTime('now'));
+                $textProperty->setModificationTime(new \DateTimeImmutable('now'));
 
                 $em->persist($textProperty);
 

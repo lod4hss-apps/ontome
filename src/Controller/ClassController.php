@@ -118,8 +118,8 @@ class ClassController extends AbstractController
         $classVersion->setNamespaceForVersion($namespace);
         $classVersion->setCreator($this->getUser());
         $classVersion->setModifier($this->getUser());
-        $classVersion->setCreationTime(new \DateTime('now'));
-        $classVersion->setModificationTime(new \DateTime('now'));
+        $classVersion->setCreationTime(new \DateTimeImmutable('now'));
+        $classVersion->setModificationTime(new \DateTimeImmutable('now'));
 
         $class->addClassVersion($classVersion);
 
@@ -129,8 +129,8 @@ class ClassController extends AbstractController
         $scopeNote->setNamespaceForVersion($namespace);
         $scopeNote->setCreator($this->getUser());
         $scopeNote->setModifier($this->getUser());
-        $scopeNote->setCreationTime(new \DateTime('now'));
-        $scopeNote->setModificationTime(new \DateTime('now'));
+        $scopeNote->setCreationTime(new \DateTimeImmutable('now'));
+        $scopeNote->setModificationTime(new \DateTimeImmutable('now'));
 
         $class->addTextProperty($scopeNote);
 
@@ -140,8 +140,8 @@ class ClassController extends AbstractController
         $label->setIsStandardLabelForLanguage(true);
         $label->setCreator($this->getUser());
         $label->setModifier($this->getUser());
-        $label->setCreationTime(new \DateTime('now'));
-        $label->setModificationTime(new \DateTime('now'));
+        $label->setCreationTime(new \DateTimeImmutable('now'));
+        $label->setModificationTime(new \DateTimeImmutable('now'));
 
         $class->addLabel($label);
 
@@ -195,12 +195,12 @@ class ClassController extends AbstractController
             $class->setIsManualIdentifier(is_null($namespace->getTopLevelNamespace()->getClassPrefix()));
             $class->setCreator($this->getUser());
             $class->setModifier($this->getUser());
-            $class->setCreationTime(new \DateTime('now'));
-            $class->setModificationTime(new \DateTime('now'));
+            $class->setCreationTime(new \DateTimeImmutable('now'));
+            $class->setModificationTime(new \DateTimeImmutable('now'));
 
             if ($class->getTextProperties()->containsKey(1)) {
-                $class->getTextProperties()[1]->setCreationTime(new \DateTime('now'));
-                $class->getTextProperties()[1]->setModificationTime(new \DateTime('now'));
+                $class->getTextProperties()[1]->setCreationTime(new \DateTimeImmutable('now'));
+                $class->getTextProperties()[1]->setModificationTime(new \DateTimeImmutable('now'));
                 $class->getTextProperties()[1]->setSystemType($systemTypeExample);
                 $class->getTextProperties()[1]->setNamespaceForVersion($namespace);
                 $class->getTextProperties()[1]->setClass($class);
@@ -233,7 +233,7 @@ class ClassController extends AbstractController
     #[Route(path: '/class/{id}/namespace/{namespaceFromUrlId}', name: 'class_show_with_version', requirements: ['id' => '^([0-9]+)|(classID){1}$', 'namespaceFromUrlId' => '^([0-9]+)|(namespaceFromUrlId){1}$'])]
     public function showAction(
         EntityManagerInterface $em,
-        OntoClass $class, 
+        OntoClass $class,
         NamespaceRepository $namespaceRepository,
         ClassRepository $classRepository,
         PropertyRepository $propertyRepository,
@@ -738,7 +738,7 @@ class ClassController extends AbstractController
             if (in_array($statusId, [26, 27, 28, 37], true)) {
                 $classVersion->setValidationStatus($newValidationStatus);
                 $classVersion->setModifier($this->getUser());
-                $classVersion->setModificationTime(new \DateTime('now'));
+                $classVersion->setModificationTime(new \DateTimeImmutable('now'));
 
                 // Validation request && minimum not reached => all related candidate entities (txtp, lbl) must be "validation request"
                 if ($statusId == 28 && !$isMinimumRequirementReached) {
@@ -765,7 +765,7 @@ class ClassController extends AbstractController
                         foreach ($entitiesCandidates as $entitieCandidate) {
                             $entitieCandidate->setValidationStatus($newValidationStatus);
                             $entitieCandidate->setModifier($this->getUser());
-                            $entitieCandidate->setModificationTime(new \DateTime('now'));
+                            $entitieCandidate->setModificationTime(new \DateTimeImmutable('now'));
                             $em->persist($entitieCandidate);
                         }
                     }
@@ -792,7 +792,7 @@ class ClassController extends AbstractController
                         foreach ($validatedEntities as $entityValidated) {
                             $entityValidated->setValidationStatus($underRevisionStatus);
                             $entityValidated->setModifier($this->getUser());
-                            $entityValidated->setModificationTime(new \DateTime('now'));
+                            $entityValidated->setModificationTime(new \DateTimeImmutable('now'));
                             $em->persist($entityValidated);
                         }
                     }
@@ -857,7 +857,7 @@ class ClassController extends AbstractController
                         foreach ($validatedEntities as $entityValidated) {
                             $entityValidated->setValidationStatus($underRevisionStatus);
                             $entityValidated->setModifier($this->getUser());
-                            $entityValidated->setModificationTime(new \DateTime('now'));
+                            $entityValidated->setModificationTime(new \DateTimeImmutable('now'));
                             $em->persist($entityValidated);
                         }
                     }

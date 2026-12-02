@@ -9,7 +9,7 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -22,6 +22,7 @@ use App\Entity\EntityUserProjectAssociation;
 use App\Entity\ProjectAssociation;
 use App\Entity\ProfileAssociation;
 use App\Entity\ReferencedNamespaceAssociation;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class Profile.
@@ -40,13 +41,13 @@ class Profile
     private string $standardLabel;
 
     #[ORM\Column(type: 'date', nullable: true)]
-    private ?DateTime $startDate = null;
+    private ?DateTimeImmutable $startDate = null;
 
     #[ORM\Column(type: 'date', nullable: true)]
-    private ?DateTime $endDate = null;
+    private ?DateTimeImmutable $endDate = null;
 
-    #[ORM\Column(type: 'datetime', nullable: true)]
-    private ?DateTime $wasClosedAt = null;
+    #[ORM\Column(nullable: true)]
+    private ?DateTimeImmutable $wasClosedAt = null;
 
     #[ORM\Column(options: ['default' => true])]
     private bool $isOngoing = true;
@@ -84,11 +85,11 @@ class Profile
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     #[ORM\OneToMany(targetEntity: Profile::class, mappedBy: 'rootProfile')]
     private Collection $childProfiles;
@@ -96,13 +97,13 @@ class Profile
     #[Assert\Valid]
     #[Assert\NotNull]
     #[ORM\OneToMany(targetEntity: TextProperty::class, mappedBy: 'profile', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $textProperties;
 
     #[Assert\Valid]
     #[Assert\NotNull]
     #[ORM\OneToMany(targetEntity: Label::class, mappedBy: 'profile', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $labels;
 
     #[ORM\OneToMany(targetEntity: ProjectAssociation::class, mappedBy: 'profile')]
@@ -110,11 +111,11 @@ class Profile
 
     #[Assert\Valid]
     #[ORM\OneToMany(targetEntity: ProfileAssociation::class, mappedBy: 'profile', cascade: ['persist'])]
-    #[ORM\OrderBy(['systemType' => 'ASC'])]
+    #[ORM\OrderBy(['systemType' => \SortDirection::Ascending])]
     private Collection $profileAssociations;
 
     #[ORM\OneToMany(targetEntity: EntityUserProjectAssociation::class, mappedBy: 'profile')]
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => \SortDirection::Ascending])]
     private Collection $profileUserProjectAssociation;
 
     #[ORM\OneToMany(targetEntity: ReferencedNamespaceAssociation::class, mappedBy: 'profile')]

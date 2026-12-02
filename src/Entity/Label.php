@@ -9,11 +9,12 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class Label.
@@ -76,7 +77,7 @@ class Label
     private ?SystemType $validationStatus = null;
 
     #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'label')]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $comments;
 
     #[ORM\Column(type: 'text', nullable: true)]
@@ -92,11 +93,11 @@ class Label
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     public function __construct()
     {

@@ -40,8 +40,8 @@ class ProjectAssociationController extends AbstractController
             $projectAssociation->setSystemType($systemType);
             $projectAssociation->setCreator($this->getUser());
             $projectAssociation->setModifier($this->getUser());
-            $projectAssociation->setCreationTime(new \DateTime('now'));
-            $projectAssociation->setModificationTime(new \DateTime('now'));
+            $projectAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $projectAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             $em->persist($projectAssociation);
             $em->flush();

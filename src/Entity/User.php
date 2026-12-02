@@ -9,7 +9,7 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -74,8 +74,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(nullable: true)]
     private ?string $token = null;
 
-    #[ORM\Column(type: 'datetime', nullable: true)]
-    private ?DateTime $tokenDate = null;
+    #[ORM\Column(nullable: true)]
+    private ?DateTimeImmutable $tokenDate = null;
 
     #[Assert\NotBlank]
     #[ORM\OneToMany(targetEntity: UserProjectAssociation::class, mappedBy: 'user')]

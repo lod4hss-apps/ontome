@@ -10,7 +10,7 @@
 namespace App\Entity;
 
 use App\Validator\Constraints\CharacterLength;
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -30,6 +30,7 @@ use App\Entity\EntityAssociation;
 use App\Entity\PropertyAssociation;
 use App\Entity\Comment;
 use App\Entity\User;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class TextProperty.
@@ -48,7 +49,7 @@ class TextProperty implements GroupSequenceProviderInterface
     #[ORM\GeneratedValue(strategy: 'IDENTITY')]
     #[ORM\Column(name: 'pk_text_property')]
     private int $id;
-    
+
     #[Assert\NotBlank]
     #[Assert\Length(
         min: 40,
@@ -116,7 +117,7 @@ class TextProperty implements GroupSequenceProviderInterface
     private ?PropertyAssociation $propertyAssociation = null;
 
     #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'textProperty')]
-    #[ORM\OrderBy(['creationTime' => 'DESC'])]
+    #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
     private Collection $comments;
 
     #[ORM\Column(type: 'text', nullable: true)]
@@ -132,11 +133,11 @@ class TextProperty implements GroupSequenceProviderInterface
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'fk_entity_namespace_for_version', referencedColumnName: 'pk_namespace', nullable: true)]

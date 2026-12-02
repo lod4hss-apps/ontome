@@ -225,8 +225,8 @@ class LabelController extends AbstractController
 
         $label->setCreator($this->getUser());
         $label->setModifier($this->getUser());
-        $label->setCreationTime(new \DateTime('now'));
-        $label->setModificationTime(new \DateTime('now'));
+        $label->setCreationTime(new \DateTimeImmutable('now'));
+        $label->setModificationTime(new \DateTimeImmutable('now'));
 
         $form = $this->createForm(LabelForm::class, $label, ['canInverseLabel' => $canInverseLabel]);
 
@@ -242,8 +242,8 @@ class LabelController extends AbstractController
 
             $label->setCreator($this->getUser());
             $label->setModifier($this->getUser());
-            $label->setCreationTime(new \DateTime('now'));
-            $label->setModificationTime(new \DateTime('now'));
+            $label->setCreationTime(new \DateTimeImmutable('now'));
+            $label->setModificationTime(new \DateTimeImmutable('now'));
 
             $em->persist($label);
             $em->flush();
@@ -310,7 +310,7 @@ class LabelController extends AbstractController
             if (in_array($statusId, [26, 27, 28, 37], true)) {
                 $label->setValidationStatus($newValidationStatus);
                 $label->setModifier($this->getUser());
-                $label->setModificationTime(new \DateTime('now'));
+                $label->setModificationTime(new \DateTimeImmutable('now'));
 
                 $em->persist($label);
 

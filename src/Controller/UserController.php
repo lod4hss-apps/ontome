@@ -74,7 +74,7 @@ class UserController extends AbstractController
             // Initialiser fk_current_active_project à 21 (public project)
             $publicProject = $projectRepository->find(21);
             $user->setCurrentActiveProject($publicProject);
-            
+
             $em->persist($user);
             $em->flush();
 
@@ -128,7 +128,7 @@ class UserController extends AbstractController
             if ($user) {
                 $token = md5(random_bytes(10));
                 $user->setToken($token);
-                $user->setTokenDate(new \DateTime());
+                $user->setTokenDate(new \DateTimeImmutable());
                 $em->persist($user);
                 $em->flush();
 
@@ -162,7 +162,7 @@ class UserController extends AbstractController
         $formView = null;
 
         if ($tmpUser) {
-            $now = new \DateTime('now');
+            $now = new \DateTimeImmutable('now');
             $tokenDate = $tmpUser->getTokenDate();
             $diff = $tokenDate->diff($now);
             if ($diff->format('%a') > 1) {
@@ -391,8 +391,8 @@ class UserController extends AbstractController
                     $eupa->setSystemType($systemTypeSelected);
                     $eupa->setCreator($this->getUser());
                     $eupa->setModifier($this->getUser());
-                    $eupa->setCreationTime(new \DateTime('now'));
-                    $eupa->setModificationTime(new \DateTime('now'));
+                    $eupa->setCreationTime(new \DateTimeImmutable('now'));
+                    $eupa->setModificationTime(new \DateTimeImmutable('now'));
                     $em->persist($eupa);
                     $em->flush();
                 }
@@ -414,8 +414,8 @@ class UserController extends AbstractController
                     $eupa->setSystemType($systemTypeSelected);
                     $eupa->setCreator($this->getUser());
                     $eupa->setModifier($this->getUser());
-                    $eupa->setCreationTime(new \DateTime('now'));
-                    $eupa->setModificationTime(new \DateTime('now'));
+                    $eupa->setCreationTime(new \DateTimeImmutable('now'));
+                    $eupa->setModificationTime(new \DateTimeImmutable('now'));
                     $em->persist($eupa);
                     $em->flush();
                 }
@@ -433,8 +433,8 @@ class UserController extends AbstractController
                         $eupa->setSystemType($systemTypeSelected);
                         $eupa->setCreator($this->getUser());
                         $eupa->setModifier($this->getUser());
-                        $eupa->setCreationTime(new \DateTime('now'));
-                        $eupa->setModificationTime(new \DateTime('now'));
+                        $eupa->setCreationTime(new \DateTimeImmutable('now'));
+                        $eupa->setModificationTime(new \DateTimeImmutable('now'));
                         $em->persist($eupa);
                         $em->flush();
                     }
@@ -538,8 +538,8 @@ class UserController extends AbstractController
                 $eupa->setSystemType($systemTypeSelected);
                 $eupa->setCreator($this->getUser());
                 $eupa->setModifier($this->getUser());
-                $eupa->setCreationTime(new \DateTime('now'));
-                $eupa->setModificationTime(new \DateTime('now'));
+                $eupa->setCreationTime(new \DateTimeImmutable('now'));
+                $eupa->setModificationTime(new \DateTimeImmutable('now'));
                 $em->persist($eupa);
                 $em->flush();
                 $status = 'Success';
@@ -604,8 +604,8 @@ class UserController extends AbstractController
             $eupa->setSystemType($systemTypeSelected);
             $eupa->setCreator($this->getUser());
             $eupa->setModifier($this->getUser());
-            $eupa->setCreationTime(new \DateTime('now'));
-            $eupa->setModificationTime(new \DateTime('now'));
+            $eupa->setCreationTime(new \DateTimeImmutable('now'));
+            $eupa->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($eupa);
             $em->flush();
             $status = 'Success';
@@ -669,8 +669,8 @@ class UserController extends AbstractController
             $eupa->setSystemType($systemTypeSelected);
             $eupa->setCreator($this->getUser());
             $eupa->setModifier($this->getUser());
-            $eupa->setCreationTime(new \DateTime('now'));
-            $eupa->setModificationTime(new \DateTime('now'));
+            $eupa->setCreationTime(new \DateTimeImmutable('now'));
+            $eupa->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($eupa);
             $em->flush();
             $status = 'Success';
@@ -717,8 +717,8 @@ class UserController extends AbstractController
                     $eupa->setSystemType($systemTypeSelected);
                     $eupa->setCreator($this->getUser());
                     $eupa->setModifier($this->getUser());
-                    $eupa->setCreationTime(new \DateTime('now'));
-                    $eupa->setModificationTime(new \DateTime('now'));
+                    $eupa->setCreationTime(new \DateTimeImmutable('now'));
+                    $eupa->setModificationTime(new \DateTimeImmutable('now'));
                     $em->persist($eupa);
                     $em->flush();
                     $status = 'Success';
@@ -784,8 +784,8 @@ class UserController extends AbstractController
             $eupa->setSystemType($systemTypeSelected);
             $eupa->setCreator($this->getUser());
             $eupa->setModifier($this->getUser());
-            $eupa->setCreationTime(new \DateTime('now'));
-            $eupa->setModificationTime(new \DateTime('now'));
+            $eupa->setCreationTime(new \DateTimeImmutable('now'));
+            $eupa->setModificationTime(new \DateTimeImmutable('now'));
             $em->persist($eupa);
             $em->flush();
             $status = 'Success';
@@ -829,8 +829,8 @@ class UserController extends AbstractController
                 $eupa->setSystemType($systemTypeSelected);
                 $eupa->setCreator($this->getUser());
                 $eupa->setModifier($this->getUser());
-                $eupa->setCreationTime(new \DateTime('now'));
-                $eupa->setModificationTime(new \DateTime('now'));
+                $eupa->setCreationTime(new \DateTimeImmutable('now'));
+                $eupa->setModificationTime(new \DateTimeImmutable('now'));
                 $em->persist($eupa);
                 $em->flush();
                 $status = 'Success';
@@ -875,7 +875,7 @@ class UserController extends AbstractController
                 $systemTypeUnselected = $em->getRepository(SystemType::class)->find(29);
                 $eupa->setSystemType($systemTypeUnselected);
                 $eupa->setModifier($this->getUser());
-                $eupa->setModificationTime(new \DateTime('now'));
+                $eupa->setModificationTime(new \DateTimeImmutable('now'));
                 $em->persist($eupa);
                 $em->flush();
             }
@@ -903,13 +903,13 @@ class UserController extends AbstractController
                     if (is_null($eupa)) {
                         $eupa = new EntityUserProjectAssociation();
                         $eupa->setNamespace($defaultNamespace);
-                        $eupa->setCreationTime(new \DateTime('now'));
+                        $eupa->setCreationTime(new \DateTimeImmutable('now'));
                         $eupa->setUserProjectAssociation($userCurrentActiveProjectAssociation);
                     }
 
                     $systemTypeSelected = $em->getRepository(SystemType::class)->find(25);
                     $eupa->setSystemType($systemTypeSelected);
-                    $eupa->setModificationTime(new \DateTime('now'));
+                    $eupa->setModificationTime(new \DateTimeImmutable('now'));
                     $eupa->setModifier($this->getUser());
                     $em->persist($eupa);
                     $em->flush();
@@ -928,14 +928,14 @@ class UserController extends AbstractController
                     if (is_null($eupa)) {
                         $eupa = new EntityUserProjectAssociation();
                         $eupa->setNamespace($namespace);
-                        $eupa->setCreationTime(new \DateTime('now'));
+                        $eupa->setCreationTime(new \DateTimeImmutable('now'));
                         $eupa->setUserProjectAssociation($userCurrentActiveProjectAssociation);
                     }
 
                     $systemTypeSelected = $em->getRepository(SystemType::class)->find(25); // systemType 25 = Selected namespace for user preference
                     $eupa->setSystemType($systemTypeSelected);
                     $eupa->setModifier($this->getUser());
-                    $eupa->setModificationTime(new \DateTime('now'));
+                    $eupa->setModificationTime(new \DateTimeImmutable('now'));
                     $em->persist($eupa);
                     $em->flush();
                 }
@@ -953,13 +953,13 @@ class UserController extends AbstractController
                 if (is_null($eupa)) {
                     $eupa = new EntityUserProjectAssociation();
                     $eupa->setProfile($profile);
-                    $eupa->setCreationTime(new \DateTime('now'));
+                    $eupa->setCreationTime(new \DateTimeImmutable('now'));
                     $eupa->setUserProjectAssociation($userCurrentActiveProjectAssociation);
                 }
 
                 $systemTypeSelected = $em->getRepository(SystemType::class)->find(25);
                 $eupa->setSystemType($systemTypeSelected);
-                $eupa->setModificationTime(new \DateTime('now'));
+                $eupa->setModificationTime(new \DateTimeImmutable('now'));
                 $eupa->setModifier($this->getUser());
                 $em->persist($eupa);
                 $em->flush();
@@ -975,13 +975,13 @@ class UserController extends AbstractController
                     if (is_null($eupa)) {
                         $eupa = new EntityUserProjectAssociation();
                         $eupa->setNamespace($namespace);
-                        $eupa->setCreationTime(new \DateTime('now'));
+                        $eupa->setCreationTime(new \DateTimeImmutable('now'));
                         $eupa->setUserProjectAssociation($userCurrentActiveProjectAssociation);
                     }
 
                     $systemTypeSelected = $em->getRepository(SystemType::class)->find(25);
                     $eupa->setSystemType($systemTypeSelected);
-                    $eupa->setModificationTime(new \DateTime('now'));
+                    $eupa->setModificationTime(new \DateTimeImmutable('now'));
                     $eupa->setModifier($this->getUser());
                     $em->persist($eupa);
                     $em->flush();

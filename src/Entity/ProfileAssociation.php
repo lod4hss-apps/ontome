@@ -9,11 +9,12 @@
 
 namespace App\Entity;
 
-use DateTime;
+use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Doctrine\Common\Collections\Order;
 
 /**
  * Class ProfileAssociation.
@@ -75,7 +76,7 @@ class ProfileAssociation
     #[Assert\Valid]
     #[Assert\NotNull]
     #[ORM\OneToMany(targetEntity: TextProperty::class, mappedBy: 'profileAssociation', cascade: ['persist'])]
-    #[ORM\OrderBy(['languageIsoCode' => 'ASC'])]
+    #[ORM\OrderBy(['languageIsoCode' => \SortDirection::Ascending])]
     private Collection $textProperties;
 
     #[ORM\Column(type: 'text', nullable: true)]
@@ -89,11 +90,11 @@ class ProfileAssociation
     #[ORM\JoinColumn(name: 'modifier', referencedColumnName: 'pk_user', nullable: false)]
     private User $modifier;
 
-    #[ORM\Column(options: ['default' => 'now'])]
-    private DateTime $creationTime;
+    #[ORM\Column(options: ['default' => 'CURRENT_TIMESTAMP'])]
+    private DateTimeImmutable $creationTime;
 
     #[ORM\Column]
-    private DateTime $modificationTime;
+    private DateTimeImmutable $modificationTime;
 
     public function getId()
     {
@@ -256,7 +257,7 @@ class ProfileAssociation
     }
 
     /**
-     * @param \DateTime $creationTime
+     * @param \DateTimeImmutable $creationTime
      */
     public function setCreationTime($creationTime)
     {
@@ -264,7 +265,7 @@ class ProfileAssociation
     }
 
     /**
-     * @param \DateTime $modificationTime
+     * @param \DateTimeImmutable $modificationTime
      */
     public function setModificationTime($modificationTime)
     {

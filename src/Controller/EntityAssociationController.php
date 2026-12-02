@@ -69,8 +69,8 @@ class EntityAssociationController extends AbstractController
         $justification->setNamespaceForVersion($this->getUser()->getCurrentOngoingNamespace());
         $justification->setCreator($this->getUser());
         $justification->setModifier($this->getUser());
-        $justification->setCreationTime(new \DateTime('now'));
-        $justification->setModificationTime(new \DateTime('now'));
+        $justification->setCreationTime(new \DateTimeImmutable('now'));
+        $justification->setModificationTime(new \DateTimeImmutable('now'));
 
         $entityAssociation->addTextProperty($justification);
 
@@ -132,13 +132,13 @@ class EntityAssociationController extends AbstractController
             $entityAssociation->setNamespaceForVersion($this->getUser()->getCurrentOngoingNamespace());
             $entityAssociation->setCreator($this->getUser());
             $entityAssociation->setModifier($this->getUser());
-            $entityAssociation->setCreationTime(new \DateTime('now'));
-            $entityAssociation->setModificationTime(new \DateTime('now'));
+            $entityAssociation->setCreationTime(new \DateTimeImmutable('now'));
+            $entityAssociation->setModificationTime(new \DateTimeImmutable('now'));
             $entityAssociation->setDirected(false);
 
             if ($entityAssociation->getTextProperties()->containsKey(1)) {
-                $entityAssociation->getTextProperties()[1]->setCreationTime(new \DateTime('now'));
-                $entityAssociation->getTextProperties()[1]->setModificationTime(new \DateTime('now'));
+                $entityAssociation->getTextProperties()[1]->setCreationTime(new \DateTimeImmutable('now'));
+                $entityAssociation->getTextProperties()[1]->setModificationTime(new \DateTimeImmutable('now'));
                 $entityAssociation->getTextProperties()[1]->setSystemType($systemTypeExample);
                 $entityAssociation->getTextProperties()[1]->setNamespaceForVersion($this->getUser()->getCurrentOngoingNamespace());
                 $entityAssociation->getTextProperties()[1]->setEntityAssociation($entityAssociation);
@@ -269,7 +269,7 @@ class EntityAssociationController extends AbstractController
 
             $entityAssociation = $form->getData();
             $entityAssociation->setModifier($this->getUser());
-            $entityAssociation->setModificationTime(new \DateTime('now'));
+            $entityAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
             $em->persist($entityAssociation);
             $em->flush();
@@ -342,7 +342,7 @@ class EntityAssociationController extends AbstractController
             if (in_array($statusId, [26, 27, 28, 37], true)) {
                 $entityAssociation->setValidationStatus($newValidationStatus);
                 $entityAssociation->setModifier($this->getUser());
-                $entityAssociation->setModificationTime(new \DateTime('now'));
+                $entityAssociation->setModificationTime(new \DateTimeImmutable('now'));
 
                 $em->persist($entityAssociation);
 
