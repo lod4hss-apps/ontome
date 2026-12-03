@@ -29,6 +29,7 @@
         "symfony/console": "7.4.*",
         "symfony/debug-bundle": "7.4.*",
         "symfony/doctrine-messenger": "7.4.*",
+        "symfony/dotenv": "7.4.*",
         "symfony/flex": "^2.1",
         "symfony/form": "7.4.*",
         "symfony/framework-bundle": "7.4.*",
@@ -47,7 +48,6 @@
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3",
         "rector/rector": "^2.6",
-        "symfony/dotenv": "7.4.*",
         "symfony/maker-bundle": "^1.54",
         "symfony/phpunit-bridge": "^8.1",
         "symfony/stopwatch": "7.4.*",
