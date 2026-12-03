@@ -29,6 +29,7 @@ web/images/Logo_LARHRA_Coul_Seul_340.png
 web/images/logo.png
 .env
 .env.local
+.env.staging
 .env.phn-dev
 
 ###> symfony/phpunit-bridge ###
