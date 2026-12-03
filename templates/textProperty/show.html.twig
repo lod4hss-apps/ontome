@@ -1,21 +1,23 @@
 {% extends 'base.html.twig' %}
+
+{% macro backButton(_route, _id, _fragment = "", _namespaceVersionId = 0) %}
+
+    {% set css = 'pull-right btn btn-link' %}
+
+    {% if _namespaceVersionId != 0 %}
+        {% set _path = path(_route, {id: _id, 'namespaceFromUrlId': _namespaceVersionId, '_fragment': _fragment}) %}
+    {% else %}
+        {% set _path = path(_route, {id: _id, '_fragment': _fragment}) %}
+    {% endif %}
+
+    <a href="{{ _path|e('html_attr') }}" class={{ css|e('html_attr') }} role="button">
+        <i class="fas fa-arrow-left"></i><span>&nbsp;Back</span>
+    </a>
+{% endmacro %}
+
 {% block body %}
 
     {% import _self as btnMacros %}
-    {% macro backButton(_route, _id, _fragment = "", _namespaceVersionId = 0) %}
-
-        {% set css = 'pull-right btn btn-link' %}
-
-        {% if _namespaceVersionId != 0 %}
-            {% set _path = path(_route, {id: _id, 'namespaceFromUrlId': _namespaceVersionId, '_fragment': _fragment}) %}
-        {% else %}
-            {% set _path = path(_route, {id: _id, '_fragment': _fragment}) %}
-        {% endif %}
-
-        <a href="{{ _path|e('html_attr') }}" class={{ css|e('html_attr') }} role="button">
-            <i class="fas fa-arrow-left"></i><span>&nbsp;Back</span>
-        </a>
-    {% endmacro %}
 
 
     <div class="container">

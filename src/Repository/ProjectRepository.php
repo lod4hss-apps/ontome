@@ -32,7 +32,7 @@ class ProjectRepository extends ServiceEntityRepository
             ->join('project.userProjectAssociations', 'upa')
             ->where('upa.user = :userId')
             ->setParameter('userId', $user->getId())
-            ->orderBy('project.standardLabel', 'ASC');
+            ->orderBy('project.standardLabel', \SortDirection::Ascending);
     }
 
     /**

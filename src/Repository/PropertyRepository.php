@@ -36,7 +36,7 @@ class PropertyRepository extends ServiceEntityRepository
             ->addSelect('nspc')
             ->leftJoin('nspc.referencedVersion', 'referencedVersion')
             ->addSelect('referencedVersion')
-            ->orderBy('property.id', 'DESC')
+            ->orderBy('property.id', \SortDirection::Descending)
             ->getQuery()
             ->execute();
     }
@@ -52,7 +52,7 @@ class PropertyRepository extends ServiceEntityRepository
             ->join('pv.namespaceForVersion', 'nfv')
             ->where('nfv.id IN (:namespacesId)')
             ->groupBy('property.id')          // indispensable : sinon doublons (1 ligne par version)
-            ->orderBy('property.label', 'ASC') // indispensable avec LIMIT/OFFSET : ordre déterministe
+            ->orderBy('property.label', \SortDirection::Ascending) // indispensable avec LIMIT/OFFSET : ordre déterministe
             ->setParameter('namespacesId', $namespacesId);
 
         if (!is_null($length)) {
@@ -269,7 +269,7 @@ class PropertyRepository extends ServiceEntityRepository
                         v.fk_namespace_for_version AS \"propertyNamespaceId\",
                         array_append(array_agg(asrefns.fk_referenced_namespace), v.fk_namespace_for_version) AS \"selectedNamespacesId\",
                          (
-                            SELECT array_agg(pk_namespace) 
+                            SELECT array_agg(pk_namespace)
                             FROM che.get_all_references_namespaces_for_namespace(v.fk_namespace_for_version)
                           ) AS \"allSelectedNamespacesId\",
                         identifier_domain AS domain,
@@ -285,16 +285,16 @@ class PropertyRepository extends ServiceEntityRepository
                 AND     fk_domain_namespace IN (".$in.')
                 AND     fk_range_namespace IN ('.$in.')
                 AND     fk_namespace_for_version IN ('.$in.')
-                GROUP BY    v.identifier_property, 
-                            v.identifier_range, 
-                            v.fk_range_namespace, 
-                            v.pk_property, 
-                            v.pk_range, 
-                            v.fk_namespace_for_version, 
-                            v.identifier_domain, 
+                GROUP BY    v.identifier_property,
+                            v.identifier_range,
+                            v.fk_range_namespace,
+                            v.pk_property,
+                            v.pk_range,
+                            v.fk_namespace_for_version,
+                            v.identifier_domain,
                             v.fk_domain_namespace,
 							v.identifier_in_namespace
-                ORDER BY 
+                ORDER BY
                     CASE
                         WHEN v.fk_namespace_for_version = '.$classVersion->getNamespaceForVersion()->getId().' THEN 1
                         ELSE 2 END ASC,
@@ -328,14 +328,14 @@ class PropertyRepository extends ServiceEntityRepository
         $in = str_repeat('?,', count($namespacesId) - 1).'?';
 
         $sql = "SELECT concat(present_class_identifier, ' ', present_class_label) AS domain,
-                  pk_domain_class AS \"parentClassId\", 
+                  pk_domain_class AS \"parentClassId\",
                   concat(domain_identifier_in_namespace, ' ', domain_standard_label) AS \"parentClass\",
                   pk_property AS \"propertyId\",
                   concat(identifier_in_namespace, ' ', standard_label) AS property,
                   fk_namespace_for_version AS \"propertyNamespaceId\",
                   array_append(array_agg(asrefns.fk_referenced_namespace), v.fk_namespace_for_version) AS \"selectedNamespacesId\",
                  (
-                    SELECT array_agg(pk_namespace) 
+                    SELECT array_agg(pk_namespace)
                     FROM che.get_all_references_namespaces_for_namespace(v.fk_namespace_for_version)
                   ) AS \"allSelectedNamespacesId\",
                   pk_range_class AS \"rangeId\",
@@ -383,7 +383,7 @@ class PropertyRepository extends ServiceEntityRepository
                   v.fk_namespace_for_version AS \"propertyNamespaceId\",
                   array_append(array_agg(asrefns.fk_referenced_namespace), v.fk_namespace_for_version) AS \"selectedNamespacesId\",
                  (
-                    SELECT array_agg(pk_namespace) 
+                    SELECT array_agg(pk_namespace)
                     FROM che.get_all_references_namespaces_for_namespace(v.fk_namespace_for_version)
                   ) AS \"allSelectedNamespacesId\",
                   pk_range AS \"rangeId\",
@@ -404,7 +404,7 @@ class PropertyRepository extends ServiceEntityRepository
                 AND fk_domain_namespace IN ('.$in.')
                 AND fk_namespace_for_version IN ('.$in.')
                 GROUP BY v.pk_domain, v.identifier_property, v.identifier_range, v.fk_range_namespace, v.pk_property, v.pk_range, v.fk_namespace_for_version, v.identifier_domain, v.fk_domain_namespace, v.identifier_in_namespace
-                ORDER BY 
+                ORDER BY
                     CASE
                         WHEN v.fk_namespace_for_version = '.$classVersion->getNamespaceForVersion()->getId().' THEN 1
                         ELSE 2 END ASC,
@@ -446,13 +446,13 @@ class PropertyRepository extends ServiceEntityRepository
                   che.get_root_namespace_prefix(che.get_root_namespace(pv.fk_namespace_for_version)) AS \"propertyRootNamespacePrefix\",
                   replace(ancestors, '|', '→') AS ancestors,
                  (
-                    SELECT array_agg(pk_namespace) 
+                    SELECT array_agg(pk_namespace)
                     FROM che.get_all_references_namespaces_for_namespace(v.fk_namespace_for_version)
                   ) AS \"allSelectedNamespacesId\",
                   (SELECT label FROM che.get_namespace_labels(nsp.pk_namespace) WHERE language_iso_code = 'en' ORDER BY is_standard_label_for_language DESC LIMIT 1 OFFSET 0) AS namespace
                 FROM che.class_ingoing_inherited_properties(?, ARRAY[".$in."]::integer[]) v,
                   che.property_version pv,
-                  che.namespace nsp 
+                  che.namespace nsp
                 WHERE pv.fk_property = pk_property
                 AND nsp.pk_namespace = pv.fk_namespace_for_version
                 AND pv.fk_namespace_for_version IN (".$in.")
@@ -488,11 +488,11 @@ class PropertyRepository extends ServiceEntityRepository
                 pv.has_range AS \"rangeId\",
                 c_range.identifier_in_namespace || ' ' || cv_range.standard_label AS \"rangeIdentifier\",
                 cv_range.fk_namespace_for_version AS \"rangeNamespaceId\"
-                FROM che.property_version pv 
+                FROM che.property_version pv
                 LEFT JOIN che.property pr ON pr.pk_property = pv.fk_property
                 LEFT JOIN che.class c_domain ON pv.has_domain = c_domain.pk_class
                 LEFT JOIN che.class_version cv_domain ON pv.has_domain = cv_domain.fk_class AND cv_domain.fk_namespace_for_version = pv.fk_domain_namespace
-                LEFT JOIN che.class c_range ON pv.has_range = c_range.pk_class 
+                LEFT JOIN che.class c_range ON pv.has_range = c_range.pk_class
                 LEFT JOIN che.class_version cv_range ON pv.has_range = cv_range.fk_class AND cv_range.fk_namespace_for_version = pv.fk_range_namespace
                 WHERE pr.pk_property = ?
                 AND pv.fk_namespace_for_version IN (".$in.');';
@@ -573,7 +573,7 @@ class PropertyRepository extends ServiceEntityRepository
             ->addSelect('nspc')
             ->leftJoin('nspc.referencedVersion', 'referencedVersion')
             ->addSelect('referencedVersion')
-            ->orderBy('property.id', 'DESC')
+            ->orderBy('property.id', \SortDirection::Descending)
             ->setParameter('profile', $profile->getId())
             ->getQuery()
             ->execute();
@@ -613,15 +613,15 @@ class PropertyRepository extends ServiceEntityRepository
                     END AS fk_system_type
                 FROM che.property p
                 JOIN che.property_version pv ON pv.fk_property = p.pk_property
-                JOIN che.class d ON d.pk_class = pv.has_domain 
-                JOIN che.class_version dv ON dv.fk_class = pv.has_domain 
+                JOIN che.class d ON d.pk_class = pv.has_domain
+                JOIN che.class_version dv ON dv.fk_class = pv.has_domain
                                           AND dv.fk_namespace_for_version = pv.fk_domain_namespace
                 JOIN che.class r ON r.pk_class = pv.has_range
-                JOIN che.class_version rv ON rv.fk_class = pv.has_range 
+                JOIN che.class_version rv ON rv.fk_class = pv.has_range
                                           AND rv.fk_namespace_for_version = pv.fk_range_namespace
-                LEFT JOIN che.associates_profile aspro ON aspro.fk_property = p.pk_property 
-                                                       AND aspro.fk_profile = :profile 
-                                                       AND aspro.fk_inheriting_range_class IS NULL 
+                LEFT JOIN che.associates_profile aspro ON aspro.fk_property = p.pk_property
+                                                       AND aspro.fk_profile = :profile
+                                                       AND aspro.fk_inheriting_range_class IS NULL
                                                        AND aspro.fk_inheriting_domain_class IS NULL
                 WHERE pv.fk_namespace_for_version IN (SELECT pk_namespace FROM che.get_all_references_namespaces_for_profile(:profile))
                 AND d.pk_class = :class
@@ -669,15 +669,15 @@ class PropertyRepository extends ServiceEntityRepository
                     END AS fk_system_type
                 FROM che.property p
                 JOIN che.property_version pv ON pv.fk_property = p.pk_property
-                JOIN che.class d ON d.pk_class = pv.has_domain 
-                JOIN che.class_version dv ON dv.fk_class = pv.has_domain 
+                JOIN che.class d ON d.pk_class = pv.has_domain
+                JOIN che.class_version dv ON dv.fk_class = pv.has_domain
                                           AND dv.fk_namespace_for_version = pv.fk_domain_namespace
                 JOIN che.class r ON r.pk_class = pv.has_range
-                JOIN che.class_version rv ON rv.fk_class = pv.has_range 
+                JOIN che.class_version rv ON rv.fk_class = pv.has_range
                                           AND rv.fk_namespace_for_version = pv.fk_range_namespace
-                LEFT JOIN che.associates_profile aspro ON aspro.fk_property = p.pk_property 
-                                                       AND aspro.fk_profile = :profile 
-                                                       AND aspro.fk_inheriting_range_class IS NULL 
+                LEFT JOIN che.associates_profile aspro ON aspro.fk_property = p.pk_property
+                                                       AND aspro.fk_profile = :profile
+                                                       AND aspro.fk_inheriting_range_class IS NULL
                                                        AND aspro.fk_inheriting_domain_class IS NULL
                 WHERE pv.fk_namespace_for_version IN (SELECT pk_namespace FROM che.get_all_references_namespaces_for_profile(:profile))
                 AND r.pk_class = :class
@@ -737,9 +737,9 @@ class PropertyRepository extends ServiceEntityRepository
                     END AS fk_system_type
                 FROM che.class_outgoing_inherited_properties(:class, ARRAY[".$in."]::integer[]) coip
                 LEFT JOIN che.associates_profile aspro ON aspro.fk_property = coip.pk_property AND aspro.fk_inheriting_domain_class = :class AND aspro.fk_inheriting_range_class = coip.pk_range_class AND aspro.fk_profile = :profile
-                
+
                 UNION DISTINCT
-                
+
                 SELECT DISTINCT
                 d.identifier_in_namespace AS present_class_identifier,
                 dv.standard_label AS present_class_label,
@@ -826,10 +826,10 @@ class PropertyRepository extends ServiceEntityRepository
                         ELSE aspro.fk_system_type
                     END AS fk_system_type
                 FROM che.class_ingoing_inherited_properties(:class, ARRAY[".$in."]::integer[]) ciip
-                LEFT JOIN che.associates_profile aspro ON aspro.fk_property = ciip.pk_property AND aspro.fk_inheriting_range_class = :class AND aspro.fk_inheriting_domain_class = ciip.pk_domain_class AND aspro.fk_profile = :profile 
-                
+                LEFT JOIN che.associates_profile aspro ON aspro.fk_property = ciip.pk_property AND aspro.fk_inheriting_range_class = :class AND aspro.fk_inheriting_domain_class = ciip.pk_domain_class AND aspro.fk_profile = :profile
+
                 UNION
-                
+
                 SELECT DISTINCT
                 r.identifier_in_namespace AS present_class_identifier,
                 rv.standard_label AS present_class_label,

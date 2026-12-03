@@ -40,10 +40,10 @@ class Profile
     #[ORM\Column(length: 500, nullable: true)]
     private string $standardLabel;
 
-    #[ORM\Column(type: 'date', nullable: true)]
+    #[ORM\Column( nullable: true)]
     private ?DateTimeImmutable $startDate = null;
 
-    #[ORM\Column(type: 'date', nullable: true)]
+    #[ORM\Column(nullable: true)]
     private ?DateTimeImmutable $endDate = null;
 
     #[ORM\Column(nullable: true)]

@@ -44,10 +44,10 @@ class UserProjectAssociation
     #[ORM\Column(name: 'has_permissions_in_project', nullable: false)]
     private int $permission;
 
-    #[ORM\Column(type: 'date', nullable: true)]
+    #[ORM\Column(nullable: true)]
     private ?DateTimeImmutable $startDate = null;
 
-    #[ORM\Column(type: 'date', nullable: true)]
+    #[ORM\Column(nullable: true)]
     private ?DateTimeImmutable $endDate = null;
 
     #[ORM\OneToMany(targetEntity: EntityUserProjectAssociation::class, mappedBy: 'userProjectAssociation')]

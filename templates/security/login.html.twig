@@ -14,7 +14,7 @@
                 {{ form_row(form._username) }}
                 {{ form_row(form._password) }}
 
-                {% if app.request.get('_route') != app.request.headers.get('referer') %}
+                {% if app.request.attributes.get('_route') != app.request.headers.get('referer') %}
                     <input type="hidden" name="_target_path" value="{{ app.request.headers.get('referer') }}" />
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
                 {% endif %}

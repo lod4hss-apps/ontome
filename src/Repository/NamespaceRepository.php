@@ -129,7 +129,7 @@ class NamespaceRepository extends ServiceEntityRepository
             ->addSelect('user')
             ->andWhere('user.id = :user')
             ->setParameter('user', $user)
-            ->orderBy('nsp.id', 'DESC');
+            ->orderBy('nsp.id', \SortDirection::Descending);
         // ->getQuery()
         // ->execute();
     }
@@ -147,8 +147,8 @@ class NamespaceRepository extends ServiceEntityRepository
             ->join('nsp.projectForTopLevelNamespace', 'proj')
             ->andWhere('proj.id = :pk_project')
             ->andWhere('nsp.isTopLevelNamespace = false')
-            ->orderBy('nsp.isOngoing', 'DESC')
-            ->addOrderBy('nsp.creationTime', 'DESC')
+            ->orderBy('nsp.isOngoing', \SortDirection::Descending)
+            ->addOrderBy('nsp.creationTime', \SortDirection::Descending)
             ->setParameter('pk_project', $project->getId())
             ->getQuery()
             ->execute();
@@ -371,7 +371,7 @@ class NamespaceRepository extends ServiceEntityRepository
         $subQueryBuilder = $this->getEntityManager()->createQueryBuilder();
         $subQuery = $subQueryBuilder
             ->select(['nspt.id'])
-            ->from('App:ProjectAssociation', 'exnsp')
+            ->from('App\Entity\ProjectAssociation', 'exnsp')
             ->join('exnsp.namespace', 'nspt')
             ->where('exnsp.systemType = 17')
             ->andWhere('exnsp.project = 21')
@@ -584,7 +584,7 @@ class NamespaceRepository extends ServiceEntityRepository
         $change = false;
         $criteria = new Criteria(
             null,
-            ['id' => \SortDirection::Descending],
+            ['id' => Order::Descending],
             accessRawFieldValues: true
         );
         if (count($namespace->getTopLevelNamespace()->getChildVersions()) <= 1) {

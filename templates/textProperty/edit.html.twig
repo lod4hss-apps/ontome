@@ -1,18 +1,20 @@
 {% extends 'base.html.twig' %}
+
+{% macro backButton(_route, _id, _fragment = "", idCss = 'top') %}
+    {% if idCss == 'form' %}
+        {% set css = 'btn btn-default' %}
+    {% else %}
+        {% set css = 'pull-right btn btn-link' %}
+    {% endif %}
+
+    <a href="{{ path(_route, {id: _id, '_fragment': _fragment}) }}" class={{ css|e('html_attr') }} role="button">
+        <i class="fas fa-arrow-left"></i><span>&nbsp;Back</span>
+    </a>
+{% endmacro %}
+
 {% block body %}
 
     {% import _self as btnMacros %}
-    {% macro backButton(_route, _id, _fragment = "", idCss = 'top') %}
-        {% if idCss == 'form' %}
-            {% set css = 'btn btn-default' %}
-        {% else %}
-            {% set css = 'pull-right btn btn-link' %}
-        {% endif %}
-
-        <a href="{{ path(_route, {id: _id, '_fragment': _fragment}) }}" class={{ css|e('html_attr') }} role="button">
-            <i class="fas fa-arrow-left"></i><span>&nbsp;Back</span>
-        </a>
-    {% endmacro %}
 
     <div class="container">
         <div class="row">

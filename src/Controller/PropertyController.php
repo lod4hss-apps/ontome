@@ -121,7 +121,9 @@ class PropertyController extends AbstractController
         $orderable = [2 => 'property.identifierInNamespace', 3 => 'property.label'];
         $orderBag = $request->query->all('order');
         $orderCol = (int) ($orderBag[0]['column'] ?? 2);
-        $orderDir = strtolower((string) ($orderBag[0]['dir'] ?? 'asc')) === 'desc' ? 'DESC' : 'ASC';
+        $orderDir = strtolower((string) ($orderBag[0]['dir'] ?? 'asc')) === 'desc'
+            ? \SortDirection::Descending
+            : \SortDirection::Ascending;
         $qb->orderBy($orderable[$orderCol] ?? 'property.identifierInNamespace', $orderDir);
 
         $user = $this->getUser();

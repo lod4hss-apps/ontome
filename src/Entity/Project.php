@@ -14,7 +14,6 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
-use Doctrine\Common\Collections\Order;
 
 /**
  * Class Project.
@@ -29,10 +28,10 @@ class Project
     #[ORM\Column(name: 'pk_project')]
     private int $id;
 
-    #[ORM\Column(type: 'date', nullable: true)]
+    #[ORM\Column(nullable: true)]
     private ?DateTimeImmutable $startDate = null;
 
-    #[ORM\Column(type: 'date', nullable: true)]
+    #[ORM\Column(nullable: true)]
     private ?DateTimeImmutable $endDate = null;
 
     #[ORM\Column(type: 'text', nullable: true)]

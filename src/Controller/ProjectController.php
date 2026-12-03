@@ -1839,7 +1839,7 @@ class ProjectController extends AbstractController
                 ->join('c.project', 'p')
                 ->where('p.id = :projectId')
                 ->setParameter('projectId', $project->getId())
-                ->orderBy('c.id', 'DESC')
+                ->orderBy('c.id', \SortDirection::Descending)
                 ->getQuery()
                 ->getResult();
 

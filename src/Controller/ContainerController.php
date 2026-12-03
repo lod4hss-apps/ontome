@@ -88,13 +88,13 @@ class ContainerController extends AbstractController
         // Récupération de tous les root namespaces qui ne sont pas associés au container
         $qb = $namespaceRepository->createQueryBuilder('n')
             ->select('DISTINCT n')
-            ->innerJoin('App:OntoNamespace', 'child', 'WITH', 'child.topLevelNamespace = n')
+            ->innerJoin('App\Entity\OntoNamespace', 'child', 'WITH', 'child.topLevelNamespace = n')
             ->where('n.isTopLevelNamespace = :isTop')
             ->andWhere('child.isVisible = :isVisible')
             ->andWhere('child.id != n.id')
             ->setParameter('isTop', true)
             ->setParameter('isVisible', true)
-            ->orderBy('n.standardLabel', 'ASC');
+            ->orderBy('n.standardLabel', \SortDirection::Ascending);
 
         if (!empty($idRootNamespacesAssociated)) {
             $qb->andWhere('n.id NOT IN (:ids)')

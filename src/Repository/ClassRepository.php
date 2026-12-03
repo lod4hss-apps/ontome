@@ -37,7 +37,7 @@ class ClassRepository extends ServiceEntityRepository
             ->addSelect('nspc')
             ->leftJoin('nspc.referencedVersion', 'referencedVersion')
             ->addSelect('referencedVersion')
-            ->orderBy('class.id', 'DESC')
+            ->orderBy('class.id', \SortDirection::Descending)
             ->getQuery()
             ->execute();
     }
@@ -107,9 +107,9 @@ class ClassRepository extends ServiceEntityRepository
                 che.namespace nsp_ascendant,
                 che.is_subclass_of subcl
                 WHERE depth > 1
-                AND t_ascendants_classes.fk_parent_namespace_for_version = nsp.pk_namespace 
-                AND t_ascendants_classes.pk_is_subclass_of = subcl.pk_is_subclass_of 
-                AND subcl.fk_parent_class_namespace = nsp_ascendant.pk_namespace 
+                AND t_ascendants_classes.fk_parent_namespace_for_version = nsp.pk_namespace
+                AND t_ascendants_classes.pk_is_subclass_of = subcl.pk_is_subclass_of
+                AND subcl.fk_parent_class_namespace = nsp_ascendant.pk_namespace
                 AND subcl.fk_parent_class_namespace IN (".$in.')
                 GROUP BY t_ascendants_classes.pk_parent,
                 t_ascendants_classes.parent_identifier,
@@ -169,7 +169,7 @@ class ClassRepository extends ServiceEntityRepository
         $conn = $this->getEntityManager()->getConnection();
         $stmt = $conn->prepare($sql);
         $params = array_merge([$classVersion->getClass()->getId()], $namespacesId, $namespacesId, $namespacesId);
-        
+
         foreach ($params as $index => $value) {
             $stmt->bindValue($index + 1, $value);
         }
@@ -190,8 +190,8 @@ class ClassRepository extends ServiceEntityRepository
         // Construit la chaine ?,? pour les namespacesId dans la requête SQL
         $in = str_repeat('?,', count($namespacesId) - 1).'?';
 
-        $sql = 'SELECT 
-                ea.pk_entity_association, 
+        $sql = 'SELECT
+                ea.pk_entity_association,
                 ea.fk_target_class AS fk_related_class,
                 c.identifier_in_namespace,
                 cv.standard_label,
@@ -199,8 +199,8 @@ class ClassRepository extends ServiceEntityRepository
                 txtp.pk_text_property,
                 ns.pk_namespace AS "rootNamespaceId",
                 ns.standard_label AS "standardLabelNamespace"
-                FROM che.entity_association ea 
-                JOIN che.system_type st ON ea.fk_system_type = st.pk_system_type 
+                FROM che.entity_association ea
+                JOIN che.system_type st ON ea.fk_system_type = st.pk_system_type
                 JOIN che.class c ON ea.fk_target_class = c.pk_class
                 JOIN che.namespace ns ON ns.pk_namespace = che.get_root_namespace(ea.fk_namespace_for_version)
                 JOIN che.class_version cv ON c.pk_class = cv.fk_class
@@ -209,7 +209,7 @@ class ClassRepository extends ServiceEntityRepository
                 AND c.pk_class = ?
                 AND ea.fk_namespace_for_version IN ('.$in.')
                 UNION
-                SELECT 
+                SELECT
                 ea.pk_entity_association,
                 ea.fk_source_class AS fk_related_class,
                 c.identifier_in_namespace,
@@ -217,9 +217,9 @@ class ClassRepository extends ServiceEntityRepository
                 st.standard_label AS relation,
                 txtp.pk_text_property,
                 ns.pk_namespace AS "rootNamespaceId",
-                ns.standard_label AS "standardLabelNamespace" 
-                FROM che.entity_association ea 
-                JOIN che.system_type st ON ea.fk_system_type = st.pk_system_type 
+                ns.standard_label AS "standardLabelNamespace"
+                FROM che.entity_association ea
+                JOIN che.system_type st ON ea.fk_system_type = st.pk_system_type
                 JOIN che.class c ON ea.fk_source_class = c.pk_class
                 JOIN che.namespace ns ON ns.pk_namespace = che.get_root_namespace(ea.fk_namespace_for_version)
                 JOIN che.class_version cv ON c.pk_class = cv.fk_class
@@ -309,15 +309,15 @@ class ClassRepository extends ServiceEntityRepository
         $conn = $this->getEntityManager()
             ->getConnection();
 
-        $sql = "SELECT array_to_json(array_agg(result)) AS json 
-                FROM (SELECT pk_target AS id, 
-                             pk_target AS real_id, 
-                             replace(target_identifier, '_',' ') AS name, 
-                             pk_source AS pk_parent, 
-                             pk_source AS parent_id, 
-                             source_identifier AS parent_name, 
+        $sql = "SELECT array_to_json(array_agg(result)) AS json
+                FROM (SELECT pk_target AS id,
+                             pk_target AS real_id,
+                             replace(target_identifier, '_',' ') AS name,
+                             pk_source AS pk_parent,
+                             pk_source AS parent_id,
+                             source_identifier AS parent_name,
                              depth, link_type,
-                             identifier_in_namespace AS property_identifier, 
+                             identifier_in_namespace AS property_identifier,
                              standard_label AS property_label
                 FROM che.get_classes_rows_for_graph(:class, :namespace)) result;";
 
@@ -369,7 +369,7 @@ class ClassRepository extends ServiceEntityRepository
                         aspro.pk_associates_profile AS "profileAssociationId",
                         COUNT(txtp.*) AS "nbTxtpCustom"
                 FROM che.get_all_classes_for_profile(:profile)
-                LEFT JOIN che.associates_profile aspro ON aspro.fk_profile = :profile AND aspro.fk_class = pk_class 
+                LEFT JOIN che.associates_profile aspro ON aspro.fk_profile = :profile AND aspro.fk_class = pk_class
                 LEFT JOIN che.text_property txtp ON txtp.fk_associates_profile = aspro.pk_associates_profile
                 GROUP BY pk_class, class_standard_label, identifier_in_namespace, namespace, profile_association_type, fk_class_namespace_for_version, pk_associates_profile;';
         $stmt = $conn->prepare($sql);
@@ -490,10 +490,10 @@ class ClassRepository extends ServiceEntityRepository
                     SELECT DISTINCT pk_child AS id,
                                     che.get_root_namespace_prefix(che.get_root_namespace(cv.fk_namespace_for_version)) || ':' || child_identifier AS \"text\"
                     FROM che.descendant_class_hierarchy (:range, ARRAY[".implode(',', $namespacesId->toArray())."]) cls
-                    JOIN che.class_version cv ON cv.fk_class = cls.pk_child AND cv.fk_namespace_for_version IN (SELECT pk_namespace FROM che.get_all_references_namespaces_for_profile(:profile)) 
-                    
-                    EXCEPT 
-                    
+                    JOIN che.class_version cv ON cv.fk_class = cls.pk_child AND cv.fk_namespace_for_version IN (SELECT pk_namespace FROM che.get_all_references_namespaces_for_profile(:profile))
+
+                    EXCEPT
+
                     SELECT  aspro.fk_inheriting_range_class AS id,
                             che.get_root_namespace_prefix(che.get_root_namespace(cv.fk_namespace_for_version)) || ':' || cls.identifier_in_namespace || ' ' || cv.standard_label AS \"text\"
                     FROM che.associates_profile aspro
@@ -503,7 +503,7 @@ class ClassRepository extends ServiceEntityRepository
                             AND   aspro.fk_property = :property
                             AND   aspro.fk_system_type = 5
                             AND   aspro.fk_inheriting_domain_class = :domain
-                    ORDER BY id ASC) 
+                    ORDER BY id ASC)
                 AS result
                 WHERE TRUE".$iLike.';';
 
@@ -561,14 +561,14 @@ class ClassRepository extends ServiceEntityRepository
                     SELECT DISTINCT pk_child AS id,
                                     che.get_root_namespace_prefix(che.get_root_namespace(cv.fk_namespace_for_version)) || ':' || child_identifier AS \"text\"
                     FROM che.descendant_class_hierarchy (:domain, ARRAY[".implode(',', $namespacesId->toArray())."]) cls
-                    JOIN che.class_version cv ON cv.fk_class = cls.pk_child AND cv.fk_namespace_for_version IN (SELECT pk_namespace FROM che.get_all_references_namespaces_for_profile(:profile)) 
-                    
-                    EXCEPT 
-                    
+                    JOIN che.class_version cv ON cv.fk_class = cls.pk_child AND cv.fk_namespace_for_version IN (SELECT pk_namespace FROM che.get_all_references_namespaces_for_profile(:profile))
+
+                    EXCEPT
+
                     SELECT  aspro.fk_inheriting_range_class AS id,
                             che.get_root_namespace_prefix(che.get_root_namespace(cv.fk_namespace_for_version)) || ':' || cls.identifier_in_namespace || ' ' || cv.standard_label AS \"text\"
                     FROM che.associates_profile aspro
-                    JOIN che.class cls 
+                    JOIN che.class cls
                         ON aspro.fk_inheriting_domain_class = cls.pk_class
                             AND aspro.fk_profile = :profile
                             AND   aspro.fk_property = :property
@@ -576,7 +576,7 @@ class ClassRepository extends ServiceEntityRepository
                             AND   aspro.fk_inheriting_range_class = :range
                     JOIN che.class_version cv
                     ON cls.pk_class = cv.fk_class
-                    ORDER BY id ASC) 
+                    ORDER BY id ASC)
                 AS result
                 WHERE TRUE".$iLike.';';
 
@@ -627,7 +627,7 @@ class ClassRepository extends ServiceEntityRepository
         $conn = $this->getEntityManager()
             ->getConnection();
 
-        $sql = "SELECT array_to_json(array_agg(result)) AS json FROM ( 
+        $sql = "SELECT array_to_json(array_agg(result)) AS json FROM (
                     SELECT DISTINCT     pk_child AS id,
                                         child_identifier AS \"standardLabel\",
                                         'https://ontome.net/ontology/c'||pk_child AS \"ontomeURI\",
