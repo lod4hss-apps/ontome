@@ -895,7 +895,7 @@ class NamespaceController extends AbstractController
             // $string = str_replace($allowedTagsEncoded, $allowedTagsDecoded, $string);
             $string = specialCharactersConversion($textp_definition->getTextProperty(), true);
             // $section->addText($string);
-            \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, true, false);
+            \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, false, false);
         }
         $section->addTextBreak(2);
         $section->addTitle('Status', 3);
@@ -1430,13 +1430,13 @@ class NamespaceController extends AbstractController
                 $section->addTextBreak();
                 $section->addText('Scope note:', 'gras');
                 $string = specialCharactersConversion($textp_scopenote->getTextProperty(), true);
-                \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, true, false);
+                \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, false, false);
 
                 // Impossible de mettre l'indentation avec addHtml ou dans l'HTML, phpword ne prévoit pas ça.
                 // Récupérer le dernier élément concerné et mettre l'indentation.
                 $arrayElements = $section->getElements();
                 $lastElement = end($arrayElements);
-                if ($lastElement->getFontStyle() !== null) {
+                if ($lastElement->getFontStyle() instanceof \PhpOffice\PhpWord\Style\Font) {
                     $lastElement->getFontStyle()->getParagraph()->setIndentation(['left' => 1100]);
                 } elseif ($lastElement->getParagraphStyle() !== null) {
                     foreach (array_reverse($arrayElements) as $element) {
@@ -1460,7 +1460,7 @@ class NamespaceController extends AbstractController
                             ++$i;
                         }
                         $string = specialCharactersConversion($textProperty->getTextProperty(), true);
-                        \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, true, false);
+                        \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, false, false);
 
                         // Impossible de mettre l'indentation avec addHtml ou dans l'HTML, phpword ne prévoit pas ça. DONC bricolage by Alex...
                         // Récupérer le dernier élément concerné et mettre l'indentation.
@@ -1594,7 +1594,7 @@ class NamespaceController extends AbstractController
                 $section->addTextBreak();
                 $section->addText('Scope note:', 'gras');
                 $string = specialCharactersConversion($textp_scopenote->getTextProperty(), true);
-                \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, true, false);
+                \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, false, false);
 
                 // Impossible de mettre l'indentation avec addHtml ou dans l'HTML, phpword ne prévoit pas ça. DONC bricolage by Alex...
                 // Récupérer le dernier élément concerné et mettre l'indentation.
@@ -1624,7 +1624,7 @@ class NamespaceController extends AbstractController
                             ++$i;
                         }
                         $string = specialCharactersConversion($textProperty->getTextProperty(), true);
-                        \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, true, false);
+                        \PhpOffice\PhpWord\Shared\Html::addHtml($section, $string, false, false);
 
                         // Impossible de mettre l'indentation avec addHtml ou dans l'HTML, phpword ne prévoit pas ça. DONC bricolage by Alex...
                         // Récupérer les derniers éléments concernés et mettre l'indentation.
