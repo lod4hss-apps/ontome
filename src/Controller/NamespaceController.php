@@ -26,6 +26,7 @@ use App\Form\NamespaceQuickAddForm;
 use App\Form\NamespaceUriParameterForm;
 use App\Repository\NamespaceRepository;
 use App\Repository\PropertyRepository;
+use App\Repository\PropertyVersionRepository;
 use App\Repository\TextPropertyRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -775,7 +776,7 @@ class NamespaceController extends AbstractController
      * @param OntoNamespace $namespace The namespace
      */
     #[Route(path: '/namespace/{namespace}/document', name: 'namespace_document', requirements: ['namespace' => '^([0-9]+)|(namespaceID){1}$'], methods: ['GET'])]
-    public function getNamespaceOdt(OntoNamespace $namespace, Request $request, NamespaceRepository $namespaceRepository, PropertyRepository $propertyRepository): BinaryFileResponse
+    public function getNamespaceOdt(OntoNamespace $namespace, Request $request, NamespaceRepository $namespaceRepository, PropertyRepository $propertyRepository, PropertyVersionRepository $propertyVersionRepository): BinaryFileResponse
     {
         function specialCharactersConversion($string, $forHTML = false)
         {
@@ -1499,7 +1500,7 @@ class NamespaceController extends AbstractController
                     $section->addText('Properties:', 'gras');
                     ++$i;
                 }
-                $propertyVersion = $propertyRepository->findOneBy(['property' => $outgoingProperty['propertyId'], 'namespaceForVersion' => $outgoingProperty['propertyNamespaceId']]);
+                $propertyVersion = $propertyVersionRepository->findOneBy(['property' => $outgoingProperty['propertyId'], 'namespaceForVersion' => $outgoingProperty['propertyNamespaceId']]);
                 $section->addText($propertyVersion->getInvertedLabel().': '.$propertyVersion->getRange()->getIdentifierInNamespace().' '.$propertyVersion->getRange()->getClassVersionForDisplay($propertyVersion->getRangeNamespace())->getStandardLabel(), null, ['indentation' => ['left' => 1100]]);
             }
         }
