@@ -448,12 +448,11 @@ class NamespaceRepository extends ServiceEntityRepository
         $sql = 'SELECT result::text FROM api.get_export_namespace_rdfs(:lang, :namespace, :withInverseProperties, :withSpecificUri) as result;';
 
         $stmt = $conn->prepare($sql);
-        $result = $stmt->executeQuery([
-            'lang' => $lang,
-            'namespace' => $namespace,
-            'withInverseProperties' => $withInverseProperties ? true : 0,
-            'withSpecificUri' => $withSpecificUri ? true : 0,
-        ]);
+        $stmt->bindValue('lang', $lang);
+        $stmt->bindValue('namespace', $namespace);
+        $stmt->bindValue('withInverseProperties', $withInverseProperties ? 'true' : 'false');
+        $stmt->bindValue('withSpecificUri', $withSpecificUri ? 'true' : 'false');
+        $result = $stmt->executeQuery();
 
         return $result->fetchAllAssociative();
     }
