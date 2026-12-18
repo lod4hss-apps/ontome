@@ -42,7 +42,7 @@ class MainController extends AbstractController
     #[Route(path: '/search')]
     #[Route(path: '/search/')]
     #[Route(path: '/search/{query}', name: 'search_query')]
-    public function searchAction($query = '', ?TextPropertyRepository $textPropertyRepository = null, ?LabelRepository $labelRepository = null): Response
+    public function searchAction(string $query = '', ?TextPropertyRepository $textPropertyRepository = null, ?LabelRepository $labelRepository = null): Response
     {
         // Sécurité anti-injection SQL...
         $query_sanitized = filter_var($query, FILTER_SANITIZE_STRING);
@@ -70,7 +70,7 @@ class MainController extends AbstractController
      * @param string $identifierInNamespace
      */
     #[Route(path: '/ns/{name}/{identifierInNamespace}')]
-    public function redirectUriAction($name, $identifierInNamespace, NamespaceRepository $namespaceRepository): RedirectResponse
+    public function redirectUriAction(string $name, string $identifierInNamespace, NamespaceRepository $namespaceRepository): RedirectResponse
     {
         // Sécurité anti-injection SQL...
         $name = filter_var($name, FILTER_SANITIZE_STRING);
