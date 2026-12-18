@@ -64,6 +64,9 @@ class ParentPropertyAssociationForm extends AbstractType
                 'by_reference' => false,
             ]);
 
+        $builder->get('parentProperty')
+            ->addModelTransformer($this->transformer);
+
         $builder->get('childProperty')
             ->addModelTransformer($this->transformer);
     }
