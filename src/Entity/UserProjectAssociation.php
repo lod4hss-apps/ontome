@@ -40,9 +40,9 @@ class UserProjectAssociation
     #[ORM\JoinColumn(name: 'fk_project', referencedColumnName: 'pk_project', nullable: false)]
     private Project $project;
 
-    #[Assert\Choice([1, 2, 3])]
+    #[Assert\Choice([1, 2, 3, 99])]
     #[ORM\Column(name: 'has_permissions_in_project', nullable: false)]
-    private int $permission;
+    private int $permission = 99; // Comme il faut initialiser, on met une valeur extrême
 
     #[ORM\Column(nullable: true)]
     private ?DateTimeImmutable $startDate = null;
