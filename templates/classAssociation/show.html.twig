@@ -39,7 +39,7 @@
                         {% endif %}
                     </h4>
                 </div>
-                <h6><span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span><em>This relation cannot be validated because at least one of the classes in the relation has not been validated.</h6>
+                <h6><span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span><em>This relation cannot be validated because at least one of the classes in the relation has not been validated.</em></h6>
             {% elseif is_granted('validate', classAssociation.childClass.classVersionForDisplay(classAssociation.childClassNamespace)) %}
                 <div class="dropdown inline-block margin-bottom-20">
                     <button class="btn btn-default dropdown-toggle" type="button" id="dropdown-validation" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
