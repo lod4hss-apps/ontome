@@ -33,15 +33,15 @@ class OntoClass
 
     #[Assert\Regex(pattern: '/^[a-zA-Z0-9_.]+$/', message: 'This identifier should be alphanumeric without space. Underscores and dots are allowed.')]
     #[ORM\Column(type: 'text', nullable: true)]
-    private string $identifierInNamespace;
+    private ?string $identifierInNamespace = null;
 
     #[Assert\NotBlank(message: 'The identifier in URI field cannot be empty')]
     #[ORM\Column(type: 'text', name: 'identifier_in_uri')]
-    private string $identifierInURI;
+    private ?string $identifierInURI = null;
 
     // A non-persisted field that's used to know if the $identifierInNamespace field is manually set by the user
     // or automatically set by a trigger in the database
-    private bool $isManualIdentifier;
+    private bool $isManualIdentifier = false;
 
     #[ORM\OneToMany(targetEntity: OntoClassVersion::class, mappedBy: 'class', cascade: ['persist'])]
     #[ORM\OrderBy(['creationTime' => \SortDirection::Descending])]
