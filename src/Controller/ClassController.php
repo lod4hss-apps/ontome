@@ -926,10 +926,9 @@ class ClassController extends AbstractController
      * @return JsonResponse a Json formatted tree representation of OntoClasses
      */
     #[Route(path: '/class/{class}/{namespace}/graph/json', name: 'class_graph_json', requirements: ['class' => '^[0-9]+$'], methods: ['GET'])]
-    public function getGraphJson(OntoClass $class, OntoNamespace $namespace, EntityManagerInterface $em): JsonResponse
+    public function getGraphJson(OntoClass $class, OntoNamespace $namespace, EntityManagerInterface $em, ClassRepository $classRepository): JsonResponse
     {
-        $classes = $em->getRepository(OntoClass::class)
-            ->findClassesGraphById($class, $namespace);
+        $classes = $classRepository->findClassesGraphById($class, $namespace);
 
         return new JsonResponse($classes[0]['json'], Response::HTTP_OK, [], true);
     }
@@ -938,11 +937,10 @@ class ClassController extends AbstractController
      * @return JsonResponse a Json formatted list representation of OntoClasses related to a Project
      */
     #[Route(path: '/api/classes/project/{project}/json', name: 'classes_project_json', requirements: ['project' => '^[0-9]+$'], methods: ['GET'])]
-    public function getClassesByProject(Project $project, EntityManagerInterface $em): JsonResponse
+    public function getClassesByProject(Project $project, EntityManagerInterface $em, ClassRepository $classRepository): JsonResponse
     {
         try {
-            $classes = $em->getRepository(OntoClass::class)
-                ->findClassesByProjectId($project);
+            $classes = $classRepository->findClassesByProjectId($project);
         } catch (NotFoundHttpException $e) {
             return new JsonResponse(null, Response::HTTP_NOT_FOUND, ['content-type:application/problem+json']);
         }
