@@ -73,8 +73,14 @@ class PropertyRepository extends ServiceEntityRepository
             ->setParameter('namespacesId', $namespacesId);
 
         if ($search !== '') {
-            $qb->andWhere('property.label LIKE :search OR property.identifierInUri LIKE :search')
-            ->setParameter('search', '%' . $search . '%');
+            $qb->leftJoin('property.labels', 'propertyLabel')
+                ->andWhere(
+                    $qb->expr()->orX(
+                        'propertyLabel.label LIKE :search',
+                        'property.identifierInNamespace LIKE :search'
+                    )
+                )
+                ->setParameter('search', '%' . $search . '%');
         }
 
         return (int) $qb->getQuery()->getSingleScalarResult();

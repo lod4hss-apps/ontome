@@ -114,8 +114,14 @@ class PropertyController extends AbstractController
 
         $qb = $propertyRepository->findPropertiesByNamespacesIdQueryBuilder($baseNamespacesId, $start, $length);
         if ($search !== '') {
-            $qb->andWhere('property.label LIKE :search OR property.identifierInNamespace LIKE :search')
-            ->setParameter('search', '%' . $search . '%');
+            $qb->leftJoin('property.labels', 'propertyLabel')
+                ->andWhere(
+                    $qb->expr()->orX(
+                        'propertyLabel.label LIKE :search',
+                        'property.identifierInNamespace LIKE :search'
+                    )
+                )
+                ->setParameter('search', '%' . $search . '%');
         }
         // Tri autorisé uniquement sur les colonnes 2 (identifier) et 3 (label)
         $orderable = [2 => 'property.identifierInNamespace', 3 => 'property.label'];
